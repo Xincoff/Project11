@@ -9,24 +9,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- Подключение библиотеки MQTT для работы терминала -->
-    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         :root {
-            --bg: #FAF9F5; /* Мягкий успокаивающий алебастровый фон */
-            --fg: #1C1B1A; /* Мягкий черный/антрацит */
-            --accent: #8B2635; /* Приглушенный терракотово-гранатовый */
+            --bg: #FAF9F5;
+            --fg: #1C1B1A;
+            --accent: #8B2635;
             --accent-light: #F4EBE8;
-            --line: #E3DFD5; /* Деликатные разделители */
+            --line: #E3DFD5;
             --card-bg: #FFFFFF;
             --font-main: 'Inter', sans-serif;
             --font-classic: 'Cormorant Garamond', serif;
             --font-tech: 'JetBrains Mono', monospace;
-            --radius-main: 16px; /* Однородный мягкий радиус для медиа */
+            --radius-main: 16px;
         }
 
         body { 
@@ -93,7 +90,6 @@
             header { padding: 15px 20px; }
             .logo-type { font-size: 18px; }
             .btn-header { padding: 8px 12px; font-size: 10px; }
-            /* На мобильных заменяем текст на стрелку для экономии места */
             .btn-header-back-text { display: none; }
             .btn-header-back-arrow { display: inline; }
         }
@@ -223,7 +219,6 @@
             border-radius: var(--radius-main);
         }
 
-        /* Navigation Arrows */
         .slide-arrow {
             position: absolute;
             top: 50%;
@@ -253,7 +248,6 @@
         .prev-arrow { left: 15px; }
         .next-arrow { right: 15px; }
 
-        /* Navigation Dots */
         .slider-dots {
             position: absolute;
             bottom: 15px;
@@ -286,7 +280,7 @@
             .next-arrow { right: 10px; }
         }
 
-        /* SCENARIOS (FOR EVERYONE) */
+        /* SCENARIOS */
         .scenarios-section { padding: 60px 40px 80px; max-width: 1200px; margin: 0 auto; }
         .scenarios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
         
@@ -332,7 +326,7 @@
             .packaging-media { max-width: 450px; margin: 0 auto; }
         }
 
-        /* SPECS ACORDEON / GRID */
+        /* SPECS */
         .specs-section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
         .specs-table { border-top: 1px solid var(--line); margin-top: 40px; }
         .specs-row { display: grid; grid-template-columns: 1fr 2fr; padding: 25px 0; border-bottom: 1px solid var(--line); }
@@ -344,7 +338,7 @@
             .specs-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
         }
 
-        /* INTERACTIVE RADAR TERMINAL */
+        /* LOCAL CONTROL TERMINAL */
         .terminal-section { 
             background: #0A0A09; 
             color: #ECE9E2; 
@@ -401,6 +395,45 @@
             text-transform: uppercase; 
             transition: 0.3s;
             font-weight: 600;
+            padding: 0 12px;
+        }
+
+        .local-ip-form {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .local-ip-input {
+            flex: 1;
+            padding: 14px 16px;
+            background: #141312;
+            border: 1px solid #2C2A29;
+            border-radius: 6px;
+            color: #fff;
+            font-family: var(--font-tech);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .local-ip-input:focus {
+            border-color: var(--accent);
+        }
+
+        .local-save-btn {
+            padding: 14px 20px;
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            color: #fff;
+            font-family: var(--font-tech);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
         }
 
         .terminal-device-list { 
@@ -409,7 +442,7 @@
             display: flex; 
             flex-direction: column; 
             gap: 12px; 
-            margin-top: 20px;
+            margin-top: 10px;
         }
 
         .terminal-device-card { 
@@ -420,9 +453,9 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
+            gap: 12px;
             border-radius: 8px;
             transition: 0.3s;
-            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .terminal-device-card:hover {
@@ -447,7 +480,7 @@
         }
         
         .terminal-open-btn { 
-            padding: 10px 20px; 
+            padding: 10px 18px; 
             border: 1px solid var(--accent); 
             color: var(--accent); 
             text-decoration: none; 
@@ -457,6 +490,7 @@
             letter-spacing: 1px;
             border-radius: 4px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .terminal-open-btn:hover {
@@ -465,7 +499,7 @@
         }
 
         .terminal-rescan { 
-            margin-top: 30px; 
+            margin-top: 24px; 
             background: none; 
             border: none; 
             color: #666; 
@@ -484,8 +518,12 @@
         @media (max-width: 1024px) {
             .terminal-section { padding: 60px 20px; }
         }
+        @media (max-width: 520px) {
+            .local-ip-form { flex-direction: column; }
+            .terminal-device-card { flex-direction: column; align-items: flex-start; }
+        }
 
-        /* USER MANUAL (INSTRUCTIONS) */
+        /* USER MANUAL */
         .manual-section { 
             padding: 80px 40px; 
             background: var(--bg); 
@@ -549,7 +587,7 @@
             .manual-steps { grid-template-columns: 1fr; }
         }
 
-        /* ABOUT THE CREATOR & PHILOSOPHY */
+        /* ABOUT THE CREATOR */
         .about-section { background: var(--fg); color: #fff; padding: 100px 40px; position: relative; }
         .about-container { max-width: 1000px; margin: 0 auto; text-align: center; }
         .about-quote { font-family: var(--font-classic); font-size: clamp(22px, 4vw, 38px); font-style: italic; line-height: 1.3; color: #ECE9E2; margin-bottom: 45px; }
@@ -559,45 +597,18 @@
             .about-section { padding: 70px 20px; }
         }
 
-        /* B2B & SERVICES SECTION */
+        /* SERVICES */
         .services-section { padding: 80px 40px; background: #fff; text-align: center; border-bottom: 1px solid var(--line); }
         .services-container { max-width: 1200px; margin: 0 auto; }
         
-        /* Изменение сетки услуг под 3 колонки */
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, 1fr); gap: 30px; margin-top: 40px; justify-content: center; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 40px; }
         
         .service-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius-main); transition: all 0.3s; background: var(--card-bg); }
         .service-card:hover { border-color: var(--accent); box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
         
-        /* Выделение B2B карточки контуром */
         .service-card.b2b-highlight {
             border: 2px solid var(--accent);
             background: var(--accent-light);
-        }
-        
-        /* Стиль пустой карточки-заглушки */
-        .service-card.placeholder-card {
-            border: 1px dashed var(--line);
-            background: transparent;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            min-height: 250px;
-        }
-        .service-card.placeholder-card .placeholder-icon {
-            font-size: 28px;
-            color: #AAA9A6;
-            margin-bottom: 15px;
-        }
-        .service-card.placeholder-card .placeholder-text {
-            font-family: var(--font-tech);
-            font-size: 10px;
-            color: #8A8986;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
         }
 
         .service-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--fg); }
@@ -606,10 +617,9 @@
         @media (max-width: 1024px) {
             .services-section { padding: 60px 20px; }
             .services-grid { grid-template-columns: 1fr; gap: 20px; }
-            .service-card.placeholder-card { min-height: 200px; }
         }
 
-        /* PRICING & ORDER SECTION */
+        /* ORDER SECTION */
         .order-section { padding: 100px 40px; text-align: center; background: var(--bg); position: relative; }
         .order-container { max-width: 650px; margin: 0 auto; }
         .price-tag { font-size: 30px; font-weight: 800; color: var(--accent); margin: 20px 0 35px; font-family: var(--font-tech); }
@@ -632,7 +642,7 @@
             .footer-links { gap: 20px; }
         }
 
-        /* MODAL FOR ORDER (RE-DESIGNED FOR CHANNELS OF COMMUNICATION) */
+        /* MODAL */
         .modal-overlay { 
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background: rgba(28,27,26,0.6); z-index: 2000; align-items: center; 
@@ -641,11 +651,10 @@
         .modal-content { 
             background: #fff; border-radius: var(--radius-main); padding: 40px 30px; max-width: 500px; 
             width: 90%; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
-            max-height: 90vh; /* Предотвращает вырезание формы на маленьких экранах */
-            overflow-y: auto; /* Прокрутка формы при необходимости */
+            max-height: 90vh; 
+            overflow-y: auto; 
         }
         
-        /* Сетка каналов связи */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -688,7 +697,6 @@
             font-weight: 600;
         }
 
-        /* Полная очистка системных рамок и дефолтных стилей браузера у кнопки Закрыть */
         .modal-close-btn { 
             position: absolute; 
             top: 25px; 
@@ -801,7 +809,6 @@
             </div>
             
             <div class="showcase-visual">
-                <!-- PHOTO SLIDER COMPONENT -->
                 <div class="slider-container" id="showcaseSlider">
                     <div class="slider-track" id="sliderTrack">
                         <div class="slide">
@@ -815,11 +822,9 @@
                         </div>
                     </div>
                     
-                    <!-- Arrow Navigation -->
                     <button class="slide-arrow prev-arrow" onclick="moveSlide(-1)" aria-label="Предыдущий слайд">&#10229;</button>
                     <button class="slide-arrow next-arrow" onclick="moveSlide(1)" aria-label="Следующий слайд">&#10230;</button>
                     
-                    <!-- Navigation Dots -->
                     <div class="slider-dots" id="sliderDots">
                         <span class="slider-dot active" onclick="setSlide(0)"></span>
                         <span class="slider-dot" onclick="setSlide(1)"></span>
@@ -837,7 +842,6 @@
             <h2 class="section-title">Вне времени и обстоятельств</h2>
         </div>
         <div class="scenarios-grid">
-            <!-- Scenario 1 -->
             <div class="scenario-card">
                 <div class="scenario-media-placeholder">
                     <img src="Childwthinsp.jpg" alt="Ребенок под одеялом">
@@ -849,7 +853,6 @@
                 </div>
             </div>
 
-            <!-- Scenario 2 -->
             <div class="scenario-card">
                 <div class="scenario-media-placeholder">
                     <img src="womanwthinsp.jpg" alt="Хозяйка на кухне">
@@ -861,7 +864,6 @@
                 </div>
             </div>
 
-            <!-- Scenario 3 -->
             <div class="scenario-card">
                 <div class="scenario-media-placeholder">
                     <img src="manwhtinsp.jpg" alt="Руководитель в кабинете">
@@ -920,65 +922,70 @@
         </div>
     </section>
 
-    <!-- INTERACTIVE RADAR TERMINAL -->
+    <!-- LOCAL CONTROL TERMINAL -->
     <section id="terminal" class="terminal-section">
         <div class="terminal-container">
-            <span class="section-tag" style="color: var(--accent-light);">Локальная Mesh-сеть</span>
+            <span class="section-tag" style="color: var(--accent-light);">Локальная сеть</span>
             <h2 class="section-title" style="color: #fff; margin-bottom: 20px;">Панель управления</h2>
-            <p style="color: #888; max-width: 600px; margin: 0 auto; font-size: 15px;">Запустите радар, чтобы обнаружить активные модули Inspiratus в вашей текущей Wi-Fi сети для перехода к панели тонкой настройки.</p>
+            <p style="color: #888; max-width: 640px; margin: 0 auto; font-size: 15px;">Укажите локальный IP-адрес лампы в вашей Wi-Fi сети (например, <code>192.168.3.25</code>) или используйте <code>192.168.4.1</code> в режиме точки доступа. Для локального соединения отключите VPN.</p>
             
             <div class="radar-box">
                 <div class="scanner" id="scannerCircle">
-                    <div id="status">SENSORS OFFLINE</div>
+                    <div id="status">LOCAL LINK READY</div>
                 </div>
 
-                <div class="terminal-device-list" id="list">
-                    <!-- Сюда динамически рендерятся карточки активных ламп -->
-                </div>
+                <form class="local-ip-form" onsubmit="saveLocalDevice(event)">
+                    <input
+                        id="localIpInput"
+                        class="local-ip-input"
+                        type="text"
+                        placeholder="192.168.3.25 или 192.168.4.1"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="local-save-btn">Сохранить</button>
+                </form>
 
-                <button class="terminal-rescan" onclick="restartMqttScan()">Сбросить сенсоры радара</button>
+                <div class="terminal-device-list" id="list"></div>
+
+                <button type="button" class="terminal-rescan" onclick="clearLocalDevice()">Сбросить адрес</button>
             </div>
         </div>
     </section>
 
-    <!-- USER MANUAL / INSTRUCTIONS -->
+    <!-- USER MANUAL -->
     <section id="manual" class="manual-section">
         <div class="manual-container">
             <div class="section-header">
                 <span class="section-tag">Подключение</span>
-                <h2 class="section-title">Руководство пользователя</h2>
+                <h2 class="manual-title">Руководство пользователя</h2>
             </div>
             
             <div class="manual-steps">
-                <!-- Step 1 -->
                 <div class="manual-step-card">
                     <span class="manual-step-num">01 / Питание</span>
                     <h4 class="manual-step-title">Включение</h4>
                     <p class="manual-step-desc">Извлеките артефакт из Tactical Box. Подключите кабель USB-C. Модуль выполнит стартовое световое приветствие <code>Supernova</code>.</p>
                 </div>
-                <!-- Step 2 -->
                 <div class="manual-step-card">
                     <span class="manual-step-num">02 / Соединение</span>
                     <h4 class="manual-step-title">Точка доступа</h4>
-                    <p class="manual-step-desc">Откройте настройки Wi-Fi вашего смартфона. Подключитесь к временной сети модуля с именем <code>Inspiratus_AP</code>.</p>
+                    <p class="manual-step-desc">Откройте настройки Wi-Fi вашего смартфона. Подключитесь к временной сети модуля с именем <code>P11_Inspiratus_S3</code>.</p>
                 </div>
-                <!-- Step 3 -->
                 <div class="manual-step-card">
                     <span class="manual-step-num">03 / Настройка</span>
                     <h4 class="manual-step-title">Интеграция</h4>
                     <p class="manual-step-desc">Перейдите в браузере по адресу <code>http://192.168.4.1</code>. Введите имя вашей домашней Wi-Fi сети и пароль.</p>
                 </div>
-                <!-- Step 4 -->
                 <div class="manual-step-card">
                     <span class="manual-step-num">04 / Старт</span>
                     <h4 class="manual-step-title">Контроль</h4>
-                    <p class="manual-step-desc">Подключите смартфон обратно к домашней сети. Воспользуйтесь <b>Панелью управления</b> выше для перехода к настройке цвета.</p>
+                    <p class="manual-step-desc">Подключите смартфон обратно к домашней сети (без VPN) и откройте локальную панель устройства.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CREATOR STORY / PHILOSOPHY -->
+    <!-- CREATOR STORY -->
     <section id="creator" class="about-section">
         <div class="about-container">
             <p class="about-quote">«Для меня Inspiratus — это способ отвлечься от повседневного шума и хаоса, собрав воедино сотни часов 3D-моделирования, программирования и работы с реальным промышленным материалом. Это честный инженерный ответ миру.»</p>
@@ -986,7 +993,7 @@
         </div>
     </section>
 
-    <!-- SERVICES / B2B SECTION -->
+    <!-- SERVICES -->
     <section id="services" class="services-section">
         <div class="services-container">
             <span class="section-tag">Кастомные решения и B2B</span>
@@ -994,13 +1001,11 @@
             <p style="font-size:16px; color:#6E6D6A; margin-top:15px;">Мы адаптируем наши технологии под ваши задачи — от брендированных партий до интерьерных инсталляций.</p>
             
             <div class="services-grid">
-                <!-- 1. Карточка B2B с контурным выделением -->
                 <div class="service-card b2b-highlight">
                     <h3 class="service-title">INSPIRATUS для бизнеса</h3>
                     <p class="service-desc">Автономная работа до 100 часов, кастомизация под интерьер заведения, разработка фирменных режимов свечения и индивидуальная гравировка на корпусах.</p>
                 </div>
                 
-                <!-- 2. Обычная карточка услуг -->
                 <div class="service-card">
                     <h3 class="service-title">Интеграция вашего кристалла</h3>
                     <p class="service-desc">Мы спроектируем устройство под ваш собственный кристалл. Точный расчет преломления и прозрачности материала позволит создать гармоничный и персональный сценарий свечения.</p>
@@ -1009,7 +1014,7 @@
         </div>
     </section>
 
-    <!-- ORDER / CTA -->
+    <!-- ORDER SECTION -->
     <section id="order" class="order-section">
         <div class="order-container">
             <span class="section-tag">Приобретение</span>
@@ -1035,7 +1040,7 @@
     </div>
 </footer>
 
-<!-- ORDER MODAL (RE-DESIGNED FOR CHANNELS OF COMMUNICATION) -->
+<!-- ORDER MODAL -->
 <div id="orderModal" class="modal-overlay">
     <div class="modal-content">
         <button onclick="closeOrderModal()" class="modal-close-btn">[ ЗАКРЫТЬ ]</button>
@@ -1046,22 +1051,18 @@
         </div>
 
         <div class="contact-grid">
-            <!-- Telegram -->
             <a href="https://t.me/p11lab" target="_blank" class="contact-btn-card">
                 <div class="contact-icon">✈</div>
                 <div class="contact-name">Telegram</div>
             </a>
-            <!-- WhatsApp -->
             <a href="https://wa.me/79991234567" target="_blank" class="contact-btn-card">
                 <div class="contact-icon">💬</div>
                 <div class="contact-name">WhatsApp</div>
             </a>
-            <!-- VK -->
             <a href="https://vk.com/p11lab" target="_blank" class="contact-btn-card">
                 <div class="contact-icon">👥</div>
                 <div class="contact-name">ВКонтакте</div>
             </a>
-            <!-- Email -->
             <a href="mailto:info@p11.bureau" class="contact-btn-card">
                 <div class="contact-icon">✉</div>
                 <div class="contact-name">Email</div>
@@ -1075,7 +1076,6 @@
 </div>
 
 <script>
-    // Управление курсором
     const cursor = document.getElementById('cursor');
     if (window.innerWidth > 1024) {
         document.addEventListener('mousemove', (e) => {
@@ -1084,11 +1084,9 @@
         });
     }
 
-    // Modal Control
     function openOrderModal() { document.getElementById('orderModal').style.display = 'flex'; }
     function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
 
-    // Анимация увеличения курсора при наведении (только для больших экранов)
     if (window.innerWidth > 1024) {
         document.querySelectorAll('a, button, select, input, .service-card, .scenario-card, .slide-arrow, .slider-dot, .terminal-open-btn, .terminal-rescan, .contact-btn-card').forEach(el => {
             el.addEventListener('mouseenter', () => { 
@@ -1114,21 +1112,12 @@
     function updateSlider() {
         track.style.transform = `translateX(-${currentSlide * 100}%)`;
         dots.forEach((dot, index) => {
-            if (index === currentSlide) {
-                dot.classList.add('active');
-            } else {
-                dot.classList.remove('active');
-            }
+            dot.classList.toggle('active', index === currentSlide);
         });
     }
 
     function moveSlide(direction) {
-        currentSlide += direction;
-        if (currentSlide >= totalSlides) {
-            currentSlide = 0;
-        } else if (currentSlide < 0) {
-            currentSlide = totalSlides - 1;
-        }
+        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
         updateSlider();
     }
 
@@ -1137,7 +1126,6 @@
         updateSlider();
     }
 
-    // Touch Swipe Support for Mobile
     let touchStartX = 0;
     let touchEndX = 0;
     const sliderContainer = document.getElementById('showcaseSlider');
@@ -1148,79 +1136,76 @@
 
     sliderContainer.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
+        if (Math.abs(touchStartX - touchEndX) > 40) {
+            moveSlide(touchStartX - touchEndX > 0 ? 1 : -1);
+        }
     }, { passive: true });
 
-    function handleSwipe() {
-        const swipeThreshold = 40; // Минимальная дистанция свайпа в пикселях
-        if (touchStartX - touchEndX > swipeThreshold) {
-            moveSlide(1);
-        } else if (touchEndX - touchStartX > swipeThreshold) {
-            moveSlide(-1);
-        }
-    }
-
-    // --- INTEGRATED MQTT DISCOVERY RADAR ---
-    const client = mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+    // --- LOCAL DEVICE CONTROL ---
+    const STORAGE_KEY = 'p11_inspiratus_local_host';
+    const ipInput = document.getElementById('localIpInput');
     const listEl = document.getElementById('list');
     const statusEl = document.getElementById('status');
-    const devices = {};
 
-    client.on('connect', () => { 
-        statusEl.innerText = "SENSORS ACTIVE // SCANNING"; 
-        client.subscribe('p11/discovery/inspiratus/#'); 
-    });
-
-    client.on('message', (topic, msg) => {
-        const id = topic.split('/').pop();
-        const payload = msg.toString();
-
-        if (payload === "OFFLINE") { 
-            delete devices[id]; 
-        } else { 
-            devices[id] = payload; 
-        }
-        
-        renderDevices();
-    });
-
-    function renderDevices() {
-        listEl.innerHTML = '';
-        const keys = Object.keys(devices);
-        
-        if (keys.length === 0) { 
-            statusEl.innerText = "MEMBER NODES OFFLINE";
-            statusEl.style.color = "#888";
-            return; 
-        }
-
-        keys.forEach(id => {
-            const div = document.createElement('div');
-            div.className = 'terminal-device-card';
-            div.innerHTML = `
-                <div class="terminal-device-info">
-                    <h4>${id.replace('Inspiratus_', 'ID: ')}</h4>
-                    <p>${devices[id]}</p>
-                </div>
-                <a href="http://${devices[id]}" target="_blank" class="terminal-open-btn">ПОДКЛЮЧИТЬСЯ</a>
-            `;
-            listEl.appendChild(div);
-        });
-
-        statusEl.innerText = "NODES ACTIVE: " + keys.length;
-        statusEl.style.color = "var(--accent)";
+    function normalizeLocalHost(rawValue) {
+        let val = (rawValue || '').trim();
+        val = val.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+        return val;
     }
 
-    function restartMqttScan() {
-        // Очистка списка для повторного сканирования
-        for (let member in devices) delete devices[member];
-        renderDevices();
-        statusEl.innerText = "RESTARTING SCAN...";
-        setTimeout(() => {
-            if (client.connected) {
-                statusEl.innerText = "SCANNING MESH ACTIVE";
-            }
-        }, 1000);
+    function isValidLocalHost(host) {
+        const ipv4Regex = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+        const mdnsRegex = /^[a-zA-Z0-9-]+\.local$/;
+        return ipv4Regex.test(host) || mdnsRegex.test(host);
+    }
+
+    function renderLocalDevice(host) {
+        listEl.innerHTML = '';
+        if (!host) {
+            statusEl.innerText = 'LOCAL LINK READY';
+            statusEl.style.color = '#888';
+            return;
+        }
+
+        const url = `http://${host}/`;
+        statusEl.innerText = 'TARGET SET';
+        statusEl.style.color = 'var(--accent)';
+
+        const card = document.createElement('div');
+        card.className = 'terminal-device-card';
+        card.innerHTML = `
+            <div class="terminal-device-info">
+                <h4>INSPIRATUS // LOCAL</h4>
+                <p>${url}</p>
+            </div>
+            <a href="${url}" target="_blank" rel="noopener" class="terminal-open-btn">ОТКРЫТЬ ПАНЕЛЬ</a>
+        `;
+        listEl.appendChild(card);
+    }
+
+    function saveLocalDevice(event) {
+        event.preventDefault();
+        const host = normalizeLocalHost(ipInput.value);
+        if (!isValidLocalHost(host)) {
+            statusEl.innerText = 'INVALID IP OR .LOCAL';
+            statusEl.style.color = '#d9534f';
+            return;
+        }
+        ipInput.value = host;
+        localStorage.setItem(STORAGE_KEY, host);
+        renderLocalDevice(host);
+    }
+
+    function clearLocalDevice() {
+        localStorage.removeItem(STORAGE_KEY);
+        ipInput.value = '';
+        renderLocalDevice('');
+    }
+
+    const savedHost = localStorage.getItem(STORAGE_KEY) || '';
+    if (savedHost) {
+        ipInput.value = savedHost;
+        renderLocalDevice(savedHost);
     }
 </script>
 </body>
