@@ -26,6 +26,8 @@
             --radius-main: 16px;
         }
 
+        html { scroll-behavior: smooth; }
+
         body { 
             background: var(--bg); 
             color: var(--fg); 
@@ -34,6 +36,7 @@
             -webkit-font-smoothing: antialiased; 
             line-height: 1.6;
             width: 100%;
+            padding-bottom: 0;
         }
 
         /* CUSTOM CURSOR */
@@ -47,7 +50,7 @@
         @media (min-width: 1025px) { 
             body { cursor: none; }
             #cursor { display: block; } 
-            a, button, select, input { cursor: none; }
+            a, button, select, input, summary { cursor: none; }
         }
 
         /* HEADER */
@@ -60,7 +63,7 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            background: rgba(250, 249, 245, 0.85); 
+            background: rgba(250, 249, 245, 0.9); 
             backdrop-filter: blur(12px); 
             border-bottom: 1px solid var(--line);
         }
@@ -87,14 +90,67 @@
 
         @media (max-width: 768px) {
             nav { display: none; }
-            header { padding: 15px 20px; }
-            .logo-type { font-size: 18px; }
-            .btn-header { padding: 8px 12px; font-size: 10px; }
+            header { padding: 12px 16px; }
+            .logo-type { font-size: 17px; }
+            .btn-header { padding: 8px 11px; font-size: 10px; }
             .btn-header-back-text { display: none; }
             .btn-header-back-arrow { display: inline; }
+            body { padding-bottom: 76px; }
         }
         @media (min-width: 769px) {
             .btn-header-back-arrow { display: none; }
+        }
+
+        /* MOBILE STICKY BUY BAR */
+        .mobile-buy-bar {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .mobile-buy-bar {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 990;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+                background: rgba(250, 249, 245, 0.96);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid var(--line);
+            }
+            .mobile-buy-meta {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.2;
+            }
+            .mobile-buy-price {
+                font-family: var(--font-tech);
+                font-size: 15px;
+                font-weight: 800;
+                color: var(--fg);
+            }
+            .mobile-buy-variant {
+                font-family: var(--font-tech);
+                font-size: 10px;
+                color: var(--accent);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .mobile-buy-btn {
+                padding: 12px 18px;
+                background: var(--fg);
+                color: #fff;
+                border: 1px solid var(--fg);
+                font-family: var(--font-tech);
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
         }
 
         /* HERO SECTION */
@@ -112,15 +168,79 @@
         .hero-info { display: flex; flex-direction: column; justify-content: center; }
         .tagline { 
             font-family: var(--font-tech); font-size: 11px; color: var(--accent); 
-            font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; 
+            font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; 
         }
         .hero-title { 
             font-size: clamp(38px, 6vw, 85px); font-weight: 800; letter-spacing: -0.05em; 
-            line-height: 0.95; text-transform: uppercase; margin-bottom: 25px; 
+            line-height: 0.95; text-transform: uppercase; margin-bottom: 20px; 
         }
         .hero-desc { 
-            font-family: var(--font-classic); font-size: clamp(20px, 3.5vw, 32px); 
-            line-height: 1.25; color: #4A4947; margin-bottom: 40px; 
+            font-family: var(--font-classic); font-size: clamp(20px, 3vw, 30px); 
+            line-height: 1.25; color: #4A4947; margin-bottom: 24px; 
+        }
+
+        /* CONVERSION OFFER CONTROLS */
+        .hero-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .hero-price {
+            font-family: var(--font-tech);
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--fg);
+        }
+        .stock-badge {
+            font-family: var(--font-tech);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            background: var(--accent-light);
+            border: 1px solid rgba(139, 38, 53, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .variant-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .variant-btn {
+            font-family: var(--font-tech);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 18px;
+            border: 1px solid var(--line);
+            background: var(--card-bg);
+            color: var(--fg);
+            font-weight: 600;
+            transition: all 0.25s ease;
+            border-radius: 6px;
+            min-height: 44px;
+        }
+        .variant-btn:hover {
+            border-color: var(--accent);
+        }
+        .variant-btn.active {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .hero-kit-note {
+            font-family: var(--font-tech);
+            font-size: 11px;
+            color: #6E6D6A;
+            margin-bottom: 28px;
+            line-height: 1.6;
         }
         
         .hero-cta-group { display: flex; gap: 20px; align-items: center; }
@@ -128,12 +248,14 @@
             padding: 20px 45px; background: var(--fg); color: #fff; text-decoration: none;
             font-family: var(--font-tech); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
             font-weight: 600; transition: all 0.4s; border: 1px solid var(--fg); text-align: center;
+            min-height: 52px;
         }
         .btn-main:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
         .btn-secondary {
             padding: 20px 35px; background: transparent; color: var(--fg); text-decoration: none;
             font-family: var(--font-tech); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
             font-weight: 600; transition: all 0.4s; border: 1px solid var(--line); text-align: center;
+            min-height: 52px;
         }
         .btn-secondary:hover { background: var(--accent-light); border-color: var(--accent); }
 
@@ -144,10 +266,12 @@
         .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--radius-main); }
 
         @media (max-width: 1024px) {
-            .hero { grid-template-columns: 1fr; padding: 110px 20px 50px; gap: 40px; text-align: center; }
-            .hero-cta-group { justify-content: center; flex-direction: column; width: 100%; gap: 15px; }
-            .btn-main, .btn-secondary { width: 100%; }
-            .hero-media { aspect-ratio: 1/1; max-width: 500px; margin: 0 auto; }
+            .hero { grid-template-columns: 1fr; padding: 92px 18px 36px; gap: 28px; text-align: center; min-height: auto; }
+            .hero-media { order: -1; aspect-ratio: 4/5; max-width: 440px; max-height: 58vh; margin: 0 auto; }
+            .hero-price-row, .variant-selector { justify-content: center; }
+            .variant-btn { flex: 1 1 130px; }
+            .hero-cta-group { justify-content: center; flex-direction: column; width: 100%; gap: 12px; }
+            .btn-main, .btn-secondary { width: 100%; padding: 16px 24px; }
         }
 
         /* BENEFITS STRIP */
@@ -164,7 +288,7 @@
 
         @media (max-width: 768px) {
             .benefits-strip { grid-template-columns: 1fr; }
-            .benefit-item { padding: 30px 20px; border-right: none; border-bottom: 1px solid var(--line); }
+            .benefit-item { padding: 24px 18px; border-right: none; border-bottom: 1px solid var(--line); }
             .benefit-item:last-child { border-bottom: none; }
         }
 
@@ -273,41 +397,12 @@
         }
 
         @media (max-width: 1024px) {
-            .details-section { padding: 60px 20px 40px; }
-            .showcase-grid { grid-template-columns: 1fr; gap: 30px; }
-            .slide-arrow { width: 36px; height: 36px; }
+            .details-section { padding: 52px 18px 36px; }
+            .showcase-grid { grid-template-columns: 1fr; gap: 24px; }
+            .showcase-visual { aspect-ratio: 4/3; }
+            .slide-arrow { width: 38px; height: 38px; }
             .prev-arrow { left: 10px; }
             .next-arrow { right: 10px; }
-        }
-
-        /* SCENARIOS */
-        .scenarios-section { padding: 60px 40px 80px; max-width: 1200px; margin: 0 auto; }
-        .scenarios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
-        
-        .scenario-card { 
-            background: var(--card-bg); border: 1px solid var(--line); 
-            border-radius: var(--radius-main); padding: 25px; 
-            display: flex; flex-direction: column; justify-content: space-between;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: transform 0.3s ease;
-        }
-        .scenario-card:hover { transform: translateY(-5px); }
-
-        .scenario-media-placeholder { 
-            width: 100%; aspect-ratio: 4/3; background: #EAE5DB; 
-            border-radius: var(--radius-main); overflow: hidden; margin-bottom: 20px;
-            position: relative;
-        }
-        .scenario-media-placeholder img {
-            width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--radius-main);
-        }
-
-        .scenario-meta { font-family: var(--font-tech); font-size: 10px; color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-        .scenario-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
-        .scenario-desc { font-size: 14px; color: #555451; line-height: 1.5; }
-
-        @media (max-width: 1024px) {
-            .scenarios-section { padding: 50px 20px 60px; }
-            .scenarios-grid { grid-template-columns: 1fr; gap: 25px; }
         }
 
         /* UNBOXING RITUAL: TACTICAL BOX */
@@ -321,9 +416,9 @@
         .packaging-media img { width: 100%; height: auto; display: block; border-radius: var(--radius-main); }
         
         @media (max-width: 1024px) {
-            .packaging-section { padding: 60px 20px; }
-            .packaging-container { grid-template-columns: 1fr; gap: 30px; text-align: center; }
-            .packaging-media { max-width: 450px; margin: 0 auto; }
+            .packaging-section { padding: 52px 18px; }
+            .packaging-container { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+            .packaging-media { max-width: 440px; margin: 0 auto; }
         }
 
         /* SPECS */
@@ -333,9 +428,44 @@
         .specs-label { font-family: var(--font-tech); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 600; }
         .specs-value { font-size: 15px; color: var(--fg); }
 
+        .specs-details {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-main);
+            background: var(--card-bg);
+            padding: 25px 30px;
+            margin-top: 30px;
+        }
+        .specs-summary {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: var(--font-tech);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--fg);
+            min-height: 44px;
+        }
+        .specs-summary::-webkit-details-marker { display: none; }
+        .specs-summary span.toggle-hint {
+            font-size: 11px;
+            color: var(--accent);
+        }
+        .specs-details[open] .specs-summary {
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 10px;
+        }
+        .specs-table--compact { margin-top: 0; border-top: none; }
+        .specs-table--compact .specs-row:last-child { border-bottom: none; }
+
         @media (max-width: 768px) {
-            .specs-section { padding: 60px 20px; }
-            .specs-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+            .specs-section { padding: 52px 18px; }
+            .specs-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+            .specs-details { padding: 18px; }
         }
 
         /* LOCAL CONTROL TERMINAL */
@@ -414,13 +544,12 @@
             border-radius: 6px;
             color: #fff;
             font-family: var(--font-tech);
-            font-size: 13px;
+            font-size: 14px;
             outline: none;
+            min-height: 46px;
         }
 
-        .local-ip-input:focus {
-            border-color: var(--accent);
-        }
+        .local-ip-input:focus { border-color: var(--accent); }
 
         .local-save-btn {
             padding: 14px 20px;
@@ -434,6 +563,7 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
+            min-height: 46px;
         }
 
         .terminal-device-list { 
@@ -458,11 +588,6 @@
             transition: 0.3s;
         }
 
-        .terminal-device-card:hover {
-            border-color: var(--accent);
-            background: #1C1A19;
-        }
-        
         .terminal-device-info h4 { 
             font-family: var(--font-tech);
             font-size: 13px; 
@@ -493,11 +618,6 @@
             white-space: nowrap;
         }
 
-        .terminal-open-btn:hover {
-            background: var(--accent);
-            color: #fff;
-        }
-
         .terminal-rescan { 
             margin-top: 24px; 
             background: none; 
@@ -509,225 +629,101 @@
             text-decoration: underline;
             font-family: var(--font-tech);
             letter-spacing: 2px;
-            transition: color 0.3s;
-        }
-        .terminal-rescan:hover {
-            color: var(--accent);
+            min-height: 40px;
         }
 
-        @media (max-width: 1024px) {
-            .terminal-section { padding: 60px 20px; }
-        }
+        @media (max-width: 1024px) { .terminal-section { padding: 52px 18px; } }
         @media (max-width: 520px) {
             .local-ip-form { flex-direction: column; }
             .terminal-device-card { flex-direction: column; align-items: flex-start; }
+            .scanner { width: 176px; height: 176px; }
         }
 
         /* USER MANUAL */
-        .manual-section { 
-            padding: 80px 40px; 
-            background: var(--bg); 
-            border-bottom: 1px solid var(--line);
-        }
+        .manual-section { padding: 60px 40px; background: var(--bg); border-bottom: 1px solid var(--line); }
         .manual-container { max-width: 1100px; margin: 0 auto; }
-        
-        .manual-steps { 
-            display: grid; 
-            grid-template-columns: repeat(4, 1fr); 
-            gap: 30px; 
-            margin-top: 50px;
+        .manual-details { border: 1px solid var(--line); border-radius: var(--radius-main); background: var(--card-bg); padding: 25px 30px; }
+        .manual-summary {
+            list-style: none; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-family: var(--font-tech); font-size: 13px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1.5px; color: var(--fg); min-height: 44px;
         }
+        .manual-summary::-webkit-details-marker { display: none; }
+        .manual-summary span.toggle-hint { font-size: 11px; color: var(--accent); }
+        .manual-details[open] .manual-summary { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 25px; }
+        .manual-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .manual-step-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+        .manual-step-num { font-family: var(--font-tech); font-size: 12px; color: var(--accent); font-weight: 800; margin-bottom: 15px; display: block; }
+        .manual-step-title { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+        .manual-step-desc { font-size: 14px; color: #555451; line-height: 1.5; }
+        .manual-step-desc code { font-family: var(--font-tech); background: var(--accent-light); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; }
 
-        .manual-step-card {
-            background: var(--card-bg);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-main);
-            padding: 30px;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.01);
-        }
+        @media (max-width: 1024px) { .manual-section { padding: 48px 18px; } .manual-steps { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 600px) { .manual-steps { grid-template-columns: 1fr; } .manual-details { padding: 18px; } }
 
-        .manual-step-num {
-            font-family: var(--font-tech);
-            font-size: 12px;
-            color: var(--accent);
-            font-weight: 800;
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .manual-step-title {
-            font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 15px;
-            letter-spacing: -0.01em;
-        }
-
-        .manual-step-desc {
-            font-size: 14px;
-            color: #555451;
-            line-height: 1.5;
-        }
-
-        .manual-step-desc code {
-            font-family: var(--font-tech);
-            background: var(--accent-light);
-            color: var(--accent);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        @media (max-width: 1024px) {
-            .manual-section { padding: 60px 20px; }
-            .manual-steps { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 600px) {
-            .manual-steps { grid-template-columns: 1fr; }
-        }
-
-        /* ABOUT THE CREATOR */
-        .about-section { background: var(--fg); color: #fff; padding: 100px 40px; position: relative; }
+        /* ABOUT */
+        .about-section { background: var(--fg); color: #fff; padding: 100px 40px; }
         .about-container { max-width: 1000px; margin: 0 auto; text-align: center; }
         .about-quote { font-family: var(--font-classic); font-size: clamp(22px, 4vw, 38px); font-style: italic; line-height: 1.3; color: #ECE9E2; margin-bottom: 45px; }
         .about-author { font-family: var(--font-tech); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-light); }
-
-        @media (max-width: 768px) {
-            .about-section { padding: 70px 20px; }
-        }
+        @media (max-width: 768px) { .about-section { padding: 60px 18px; } }
 
         /* SERVICES */
         .services-section { padding: 80px 40px; background: #fff; text-align: center; border-bottom: 1px solid var(--line); }
         .services-container { max-width: 1200px; margin: 0 auto; }
-        
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 40px; }
-        
-        .service-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius-main); transition: all 0.3s; background: var(--card-bg); }
-        .service-card:hover { border-color: var(--accent); box-shadow: 0 15px 30px rgba(0,0,0,0.03); }
-        
-        .service-card.b2b-highlight {
-            border: 2px solid var(--accent);
-            background: var(--accent-light);
-        }
-
+        .service-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius-main); background: var(--card-bg); }
+        .service-card.b2b-highlight { border: 2px solid var(--accent); background: var(--accent-light); }
         .service-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--fg); }
         .service-desc { font-size: 14px; color: #6E6D6A; }
+        @media (max-width: 1024px) { .services-section { padding: 52px 18px; } .services-grid { grid-template-columns: 1fr; gap: 18px; } }
 
-        @media (max-width: 1024px) {
-            .services-section { padding: 60px 20px; }
-            .services-grid { grid-template-columns: 1fr; gap: 20px; }
-        }
-
-        /* ORDER SECTION */
-        .order-section { padding: 100px 40px; text-align: center; background: var(--bg); position: relative; }
+        /* ORDER */
+        .order-section { padding: 100px 40px; text-align: center; background: var(--bg); }
         .order-container { max-width: 650px; margin: 0 auto; }
-        .price-tag { font-size: 30px; font-weight: 800; color: var(--accent); margin: 20px 0 35px; font-family: var(--font-tech); }
-
-        @media (max-width: 768px) {
-            .order-section { padding: 70px 20px; }
-        }
+        .price-tag { font-size: 30px; font-weight: 800; color: var(--accent); margin: 20px 0 15px; font-family: var(--font-tech); }
+        .order-kit-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-family: var(--font-tech); font-size: 11px; color: #6E6D6A; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.5px; }
+        @media (max-width: 768px) { .order-section { padding: 60px 18px; } }
 
         /* FOOTER */
         footer { padding: 80px 40px; background: #111; color: #888; border-top: 1px solid #222; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         .footer-logo { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -2px; }
         .footer-links { display: flex; gap: 30px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 13px; transition: color 0.3s; }
-        .footer-links a:hover { color: #fff; }
-
-        @media (max-width: 768px) {
-            footer { padding: 60px 20px; }
-            .footer-container { flex-direction: column; gap: 30px; text-align: center; }
-            .footer-links { gap: 20px; }
-        }
+        .footer-links a { color: #888; text-decoration: none; font-size: 13px; }
+        @media (max-width: 768px) { footer { padding: 50px 18px; } .footer-container { flex-direction: column; gap: 24px; text-align: center; } }
 
         /* MODAL */
         .modal-overlay { 
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background: rgba(28,27,26,0.6); z-index: 2000; align-items: center; 
-            justify-content: center; backdrop-filter: blur(8px); 
+            justify-content: center; backdrop-filter: blur(8px); padding: 16px;
         }
         .modal-content { 
-            background: #fff; border-radius: var(--radius-main); padding: 40px 30px; max-width: 500px; 
-            width: 90%; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
-            max-height: 90vh; 
-            overflow-y: auto; 
+            background: #fff; border-radius: var(--radius-main); padding: 36px 26px; max-width: 500px; 
+            width: 100%; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
+            max-height: calc(100dvh - 32px); overflow-y: auto; 
         }
-        
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 30px;
+        .modal-order-summary {
+            background: var(--accent-light); border: 1px solid rgba(139, 38, 53, 0.2);
+            border-radius: 8px; padding: 14px 16px; margin-top: 15px;
+            font-family: var(--font-tech); font-size: 12px; color: var(--fg);
+            display: flex; justify-content: space-between; align-items: center;
         }
-
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
         .contact-btn-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 25px 20px;
-            border: 1px solid var(--line);
-            background: var(--card-bg);
-            border-radius: 8px;
-            text-decoration: none;
-            color: var(--fg);
-            transition: all 0.3s ease;
-            text-align: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 22px 16px; border: 1px solid var(--line); background: var(--card-bg);
+            border-radius: 8px; text-decoration: none; color: var(--fg); min-height: 76px;
         }
-
-        .contact-btn-card:hover {
-            border-color: var(--accent);
-            background: var(--accent-light);
-            transform: translateY(-2px);
-        }
-
-        .contact-icon {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: var(--accent);
-        }
-
-        .contact-name {
-            font-family: var(--font-tech);
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
+        .contact-icon { font-size: 22px; margin-bottom: 8px; color: var(--accent); }
+        .contact-name { font-family: var(--font-tech); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
         .modal-close-btn { 
-            position: absolute; 
-            top: 25px; 
-            right: 30px; 
-            background: transparent !important; 
-            border: none !important; 
-            box-shadow: none !important;
-            outline: none !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            font-family: var(--font-tech); 
-            font-size: 11px; 
-            color: #9E9D9A; 
-            cursor: pointer; 
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
+            position: absolute; top: 20px; right: 24px; background: transparent; border: none;
+            font-family: var(--font-tech); font-size: 11px; color: #9E9D9A; cursor: pointer;
+            letter-spacing: 1px; text-transform: uppercase; min-height: 36px;
         }
-        .modal-close-btn:hover { 
-            color: var(--accent); 
-        }
-
-        @media (max-width: 480px) {
-            .modal-content { padding: 35px 20px 25px; }
-            .contact-grid { grid-template-columns: 1fr; gap: 10px; }
-            .contact-btn-card { padding: 18px 15px; }
-            .modal-close-btn { top: 20px; right: 20px; }
-        }
+        @media (max-width: 480px) { .contact-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -741,7 +737,6 @@
     </div>
     <nav>
         <a href="#about-product">Об объекте</a>
-        <a href="#scenarios">Интеграция</a>
         <a href="#unboxing">Упаковка</a>
         <a href="#specs">Характеристики</a>
         <a href="#terminal">Панель управления</a>
@@ -762,15 +757,31 @@
         <div class="hero-info">
             <span class="tagline">ОБЪЕКТ 010 // СВЕТОВОЙ АРТЕФАКТ</span>
             <h1 class="hero-title">Inspiratus</h1>
-            <p class="hero-desc">Природная эстетика бразильского аметиста и строгая цифровая дисциплина в одном объекте для вашего пространства.</p>
+            <p class="hero-desc" id="heroDesc">Природная эстетика бразильского аметиста и строгая цифровая дисциплина в одном объекте для вашего пространства.</p>
+            
+            <div class="hero-price-row">
+                <div class="hero-price">12 000 ₽</div>
+                <span class="stock-badge">Ручная сборка • В наличии</span>
+            </div>
+
+            <div class="variant-selector" role="group" aria-label="Выбор кристалла">
+                <button type="button" class="variant-btn active" data-variant="Аметист" onclick="selectVariant(this)">Аметист</button>
+                <button type="button" class="variant-btn" data-variant="Опалит" onclick="selectVariant(this)">Опалит</button>
+            </div>
+
+            <div class="hero-kit-note">
+                В комплекте: лампа Inspiratus + механический бокс Tactical Box + кабель USB-C.<br>
+                Отправка СДЭК по РФ за 1–3 дня • Гарантия 1 год.
+            </div>
+
             <div class="hero-cta-group">
                 <a href="javascript:void(0)" onclick="openOrderModal()" class="btn-main">Оформить заказ</a>
-                <a href="#about-product" class="btn-secondary">Узнать больше</a>
+                <a href="#unboxing" class="btn-secondary">Смотреть упаковку</a>
             </div>
         </div>
         <div class="hero-media">
-            <video autoplay loop muted playsinline>
-                <source src="Vid2.mp4" type="video/mp4">
+            <video id="heroVideo" autoplay loop muted playsinline>
+                <source id="heroVideoSource" src="Vid2.mp4" type="video/mp4">
             </video>
         </div>
     </section>
@@ -811,20 +822,12 @@
             <div class="showcase-visual">
                 <div class="slider-container" id="showcaseSlider">
                     <div class="slider-track" id="sliderTrack">
-                        <div class="slide">
-                            <img src="INSP41.jpg" alt="Inspiratus - Свечение кристалла">
-                        </div>
-                        <div class="slide">
-                            <img src="INSP51.jpg" alt="Inspiratus - Крупный план">
-                        </div>
-                        <div class="slide">
-                            <img src="INSP21.jpg" alt="Inspiratus - Премиальная упаковка">
-                        </div>
+                        <div class="slide"><img id="slideImg0" src="INSP41.jpg" alt="Inspiratus - Свечение кристалла"></div>
+                        <div class="slide"><img id="slideImg1" src="INSP51.jpg" alt="Inspiratus - Крупный план"></div>
+                        <div class="slide"><img id="slideImg2" src="INSP21.jpg" alt="Inspiratus - Премиальная упаковка"></div>
                     </div>
-                    
                     <button class="slide-arrow prev-arrow" onclick="moveSlide(-1)" aria-label="Предыдущий слайд">&#10229;</button>
                     <button class="slide-arrow next-arrow" onclick="moveSlide(1)" aria-label="Следующий слайд">&#10230;</button>
-                    
                     <div class="slider-dots" id="sliderDots">
                         <span class="slider-dot active" onclick="setSlide(0)"></span>
                         <span class="slider-dot" onclick="setSlide(1)"></span>
@@ -835,54 +838,10 @@
         </div>
     </section>
 
-    <!-- SCENARIOS OF USE -->
-    <section id="scenarios" class="scenarios-section">
-        <div class="section-header">
-            <span class="section-tag">Опыт использования</span>
-            <h2 class="section-title">Вне времени и обстоятельств</h2>
-        </div>
-        <div class="scenarios-grid">
-            <div class="scenario-card">
-                <div class="scenario-media-placeholder">
-                    <img src="Childwthinsp.jpg" alt="Ребенок под одеялом">
-                </div>
-                <div>
-                    <span class="scenario-meta">Для уюта и сказки</span>
-                    <h4 class="scenario-title">Мечтай</h4>
-                    <p class="scenario-desc">Для маленьких исследователей Inspiratus становится проводником в мир волшебства. Мягкое, не слепящее глаза мерцание сквозь натуральный камень успокаивает перед сном и создает безопасное личное пространство под теплым одеялом.</p>
-                </div>
-            </div>
-
-            <div class="scenario-card">
-                <div class="scenario-media-placeholder">
-                    <img src="womanwthinsp.jpg" alt="Хозяйка на кухне">
-                </div>
-                <div>
-                    <span class="scenario-meta">Для домашней гармонии</span>
-                    <h4 class="scenario-title">Наслаждайся</h4>
-                    <p class="scenario-desc">Среди повседневных домашних дел Inspiratus расставляет мягкие акценты. Размещенный на кухонной консоли или обеденном столе, он превращает привычное приготовление вечернего чая в эстетическую паузу, наполняя дом теплым физическим светом.</p>
-                </div>
-            </div>
-
-            <div class="scenario-card">
-                <div class="scenario-media-placeholder">
-                    <img src="manwhtinsp.jpg" alt="Руководитель в кабинете">
-                </div>
-                <div>
-                    <span class="scenario-meta">Для фокуса и статуса</span>
-                    <h4 class="scenario-title">Решай</h4>
-                    <p class="scenario-desc">На рабочем столе руководителя артефакт выступает в роли визуального якоря. Во время напряженных переговоров или принятия сложных решений ритмичное затухание кристалла помогает упорядочить мысли и сфокусироваться на главном.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- UNBOXING: TACTICAL BOX -->
     <section id="unboxing" class="packaging-section">
         <div class="packaging-container">
-            <div class="packaging-media">
-                <img src="4.jpg" alt="Tactical Box packaging">
-            </div>
+            <div class="packaging-media"><img id="packagingImg" src="4.jpg" alt="Tactical Box packaging"></div>
             <div>
                 <span class="section-tag">Инженерный перформанс</span>
                 <h2 class="section-title" style="margin-bottom:25px;">Tactical Box: Ритуал распаковки</h2>
@@ -898,28 +857,21 @@
             <span class="section-tag">Спецификация изделия</span>
             <h2 class="section-title">Инженерная точность в деталях</h2>
         </div>
+
         <div class="specs-table">
-            <div class="specs-row">
-                <div class="specs-label">Процессор</div>
-                <div class="specs-value">XIAO ESP32-S3 SENSE.</div>
-            </div>
-            <div class="specs-row">
-                <div class="specs-label">Оптика</div>
-                <div class="specs-value">Натуральный необработанный бразильский аметист или опалит.</div>
-            </div>
-            <div class="specs-row">
-                <div class="specs-label">Охлаждение</div>
-                <div class="specs-value">Естественная конвекция воздуха через вентиляционные жабры на дне и у интерфейсного разъема.</div>
-            </div>
-            <div class="specs-row">
-                <div class="specs-label">Материалы корпуса</div>
-                <div class="specs-value">Износостойкий текстурированный композитный полимер, защитный акриловый купол.</div>
-            </div>
-            <div class="specs-row">
-                <div class="specs-label">Питание</div>
-                <div class="specs-value">USB Type-C (5V), энергоэффективная схема с защитой от перегрева.</div>
-            </div>
+            <div class="specs-row"><div class="specs-label">Кристалл</div><div class="specs-value">Натуральный необработанный бразильский аметист или опалит.</div></div>
+            <div class="specs-row"><div class="specs-label">Корпус</div><div class="specs-value">Композитный полимер с защитным акриловым куполом.</div></div>
+            <div class="specs-row"><div class="specs-label">Питание</div><div class="specs-value">USB Type-C (5V), без сторонних приложений и облака.</div></div>
         </div>
+
+        <details class="specs-details">
+            <summary class="specs-summary"><span>Полная техническая спецификация</span><span class="toggle-hint">Развернуть ↓</span></summary>
+            <div class="specs-table specs-table--compact">
+                <div class="specs-row"><div class="specs-label">Процессор</div><div class="specs-value">XIAO ESP32-S3 SENSE.</div></div>
+                <div class="specs-row"><div class="specs-label">Охлаждение</div><div class="specs-value">Естественная конвекция воздуха через вентиляционные жабры на дне и у интерфейсного разъема.</div></div>
+                <div class="specs-row"><div class="specs-label">Опции питания</div><div class="specs-value">Базово USB Type-C (5V) с защитой от перегрева; встроенный АКБ — в B2B-сериях.</div></div>
+            </div>
+        </details>
     </section>
 
     <!-- LOCAL CONTROL TERMINAL -->
@@ -928,25 +880,13 @@
             <span class="section-tag" style="color: var(--accent-light);">Локальная сеть</span>
             <h2 class="section-title" style="color: #fff; margin-bottom: 20px;">Панель управления</h2>
             <p style="color: #888; max-width: 640px; margin: 0 auto; font-size: 15px;">Укажите локальный IP-адрес лампы в вашей Wi-Fi сети (например, <code>192.168.3.25</code>) или используйте <code>192.168.4.1</code> в режиме точки доступа. Для локального соединения отключите VPN.</p>
-            
             <div class="radar-box">
-                <div class="scanner" id="scannerCircle">
-                    <div id="status">LOCAL LINK READY</div>
-                </div>
-
+                <div class="scanner" id="scannerCircle"><div id="status">LOCAL LINK READY</div></div>
                 <form class="local-ip-form" onsubmit="saveLocalDevice(event)">
-                    <input
-                        id="localIpInput"
-                        class="local-ip-input"
-                        type="text"
-                        placeholder="192.168.3.25 или 192.168.4.1"
-                        autocomplete="off"
-                    >
+                    <input id="localIpInput" class="local-ip-input" type="text" placeholder="192.168.3.25 или 192.168.4.1" autocomplete="off">
                     <button type="submit" class="local-save-btn">Сохранить</button>
                 </form>
-
                 <div class="terminal-device-list" id="list"></div>
-
                 <button type="button" class="terminal-rescan" onclick="clearLocalDevice()">Сбросить адрес</button>
             </div>
         </div>
@@ -955,33 +895,15 @@
     <!-- USER MANUAL -->
     <section id="manual" class="manual-section">
         <div class="manual-container">
-            <div class="section-header">
-                <span class="section-tag">Подключение</span>
-                <h2 class="manual-title">Руководство пользователя</h2>
-            </div>
-            
-            <div class="manual-steps">
-                <div class="manual-step-card">
-                    <span class="manual-step-num">01 / Питание</span>
-                    <h4 class="manual-step-title">Включение</h4>
-                    <p class="manual-step-desc">Извлеките артефакт из Tactical Box. Подключите кабель USB-C. Модуль выполнит стартовое световое приветствие <code>Supernova</code>.</p>
+            <details class="manual-details">
+                <summary class="manual-summary"><span>Инструкция по подключению к Wi-Fi (для владельцев)</span><span class="toggle-hint">Развернуть ↓</span></summary>
+                <div class="manual-steps">
+                    <div class="manual-step-card"><span class="manual-step-num">01 / Питание</span><h4 class="manual-step-title">Включение</h4><p class="manual-step-desc">Извлеките артефакт из Tactical Box. Подключите кабель USB-C. Модуль выполнит стартовое световое приветствие <code>Supernova</code>.</p></div>
+                    <div class="manual-step-card"><span class="manual-step-num">02 / Соединение</span><h4 class="manual-step-title">Точка доступа</h4><p class="manual-step-desc">Откройте настройки Wi-Fi вашего смартфона. Подключитесь к временной сети модуля с именем <code>P11_Inspiratus_S3</code>.</p></div>
+                    <div class="manual-step-card"><span class="manual-step-num">03 / Настройка</span><h4 class="manual-step-title">Интеграция</h4><p class="manual-step-desc">Перейдите в браузере по адресу <code>http://192.168.4.1</code>. Введите имя вашей домашней Wi-Fi сети и пароль.</p></div>
+                    <div class="manual-step-card"><span class="manual-step-num">04 / Старт</span><h4 class="manual-step-title">Контроль</h4><p class="manual-step-desc">Подключите смартфон обратно к домашней сети (без VPN) и откройте локальную панель устройства.</p></div>
                 </div>
-                <div class="manual-step-card">
-                    <span class="manual-step-num">02 / Соединение</span>
-                    <h4 class="manual-step-title">Точка доступа</h4>
-                    <p class="manual-step-desc">Откройте настройки Wi-Fi вашего смартфона. Подключитесь к временной сети модуля с именем <code>P11_Inspiratus_S3</code>.</p>
-                </div>
-                <div class="manual-step-card">
-                    <span class="manual-step-num">03 / Настройка</span>
-                    <h4 class="manual-step-title">Интеграция</h4>
-                    <p class="manual-step-desc">Перейдите в браузере по адресу <code>http://192.168.4.1</code>. Введите имя вашей домашней Wi-Fi сети и пароль.</p>
-                </div>
-                <div class="manual-step-card">
-                    <span class="manual-step-num">04 / Старт</span>
-                    <h4 class="manual-step-title">Контроль</h4>
-                    <p class="manual-step-desc">Подключите смартфон обратно к домашней сети (без VPN) и откройте локальную панель устройства.</p>
-                </div>
-            </div>
+            </details>
         </div>
     </section>
 
@@ -999,17 +921,9 @@
             <span class="section-tag">Кастомные решения и B2B</span>
             <h2 class="section-title">Индивидуальная инженерия</h2>
             <p style="font-size:16px; color:#6E6D6A; margin-top:15px;">Мы адаптируем наши технологии под ваши задачи — от брендированных партий до интерьерных инсталляций.</p>
-            
             <div class="services-grid">
-                <div class="service-card b2b-highlight">
-                    <h3 class="service-title">INSPIRATUS для бизнеса</h3>
-                    <p class="service-desc">Автономная работа до 100 часов, кастомизация под интерьер заведения, разработка фирменных режимов свечения и индивидуальная гравировка на корпусах.</p>
-                </div>
-                
-                <div class="service-card">
-                    <h3 class="service-title">Интеграция вашего кристалла</h3>
-                    <p class="service-desc">Мы спроектируем устройство под ваш собственный кристалл. Точный расчет преломления и прозрачности материала позволит создать гармоничный и персональный сценарий свечения.</p>
-                </div>
+                <div class="service-card b2b-highlight"><h3 class="service-title">INSPIRATUS для бизнеса</h3><p class="service-desc">Кастомная версия с АКБ (до 100 часов автономной работы), адаптация под интерьер заведения, фирменные режимы свечения и гравировка логотипа на корпусах.</p></div>
+                <div class="service-card"><h3 class="service-title">Интеграция вашего кристалла</h3><p class="service-desc">Мы спроектируем устройство под ваш собственный кристалл. Точный расчет преломления и прозрачности материала позволит создать гармоничный и персональный сценарий свечения.</p></div>
             </div>
         </div>
     </section>
@@ -1021,88 +935,111 @@
             <h2 class="section-title" style="margin-top:10px;">Владение историей</h2>
             <p style="font-size:17px; color:#555451; margin-top:15px;">Каждое устройство собирается, калибруется и упаковывается вручную в нашей мастерской. Каждая партия строго лимитирована.</p>
             <div class="price-tag">12 000 ₽</div>
+            <div class="order-kit-list"><span>• Лампа Inspiratus</span><span>• Tactical Box</span><span>• Кабель USB-C</span><span>• Гарантия 1 год</span></div>
+            <div class="variant-selector" style="justify-content: center; margin-bottom: 30px;">
+                <button type="button" class="variant-btn active" data-variant="Аметист" onclick="selectVariant(this)">Аметист</button>
+                <button type="button" class="variant-btn" data-variant="Опалит" onclick="selectVariant(this)">Опалит</button>
+            </div>
             <button onclick="openOrderModal()" class="btn-main" style="padding: 22px 60px;">Заказать Inspiratus</button>
         </div>
     </section>
 </main>
 
+<div class="mobile-buy-bar" aria-label="Быстрый заказ">
+    <div class="mobile-buy-meta">
+        <span class="mobile-buy-price">12 000 ₽</span>
+        <span class="mobile-buy-variant" id="mobileVariantLabel">Аметист</span>
+    </div>
+    <button type="button" class="mobile-buy-btn" onclick="openOrderModal()">Заказать</button>
+</div>
+
 <footer>
     <div class="footer-container">
-        <div>
-            <div class="footer-logo">p—11</div>
-            <p style="font-size: 11px; margin-top: 10px; font-family: var(--font-tech);">NO COMPROMISE IN ENGINEERING // 2025</p>
-        </div>
-        <div class="footer-links">
-            <a href="index.html">Бюро P-11</a>
-            <a href="#about-product">Об объекте</a>
-            <a href="#services">Услуги</a>
-        </div>
+        <div><div class="footer-logo">p—11</div><p style="font-size: 11px; margin-top: 10px; font-family: var(--font-tech);">NO COMPROMISE IN ENGINEERING // 2025</p></div>
+        <div class="footer-links"><a href="index.html">Бюро P-11</a><a href="#about-product">Об объекте</a><a href="#services">Услуги</a></div>
     </div>
 </footer>
 
-<!-- ORDER MODAL -->
 <div id="orderModal" class="modal-overlay">
     <div class="modal-content">
         <button onclick="closeOrderModal()" class="modal-close-btn">[ ЗАКРЫТЬ ]</button>
-        
-        <div style="margin-bottom: 25px;">
-            <span class="section-tag" style="font-size:10px;">Форма связи</span>
-            <h3 style="font-size:24px; font-weight:800; text-transform:uppercase; margin-top:5px;">Связаться с бюро</h3>
-        </div>
-
+        <div style="margin-bottom: 10px;"><span class="section-tag" style="font-size:10px;">Форма связи</span><h3 style="font-size:24px; font-weight:800; text-transform:uppercase; margin-top:5px;">Оформить заказ</h3></div>
+        <div class="modal-order-summary"><span id="modalVariantText">INSPIRATUS — Аметист</span><strong>12 000 ₽</strong></div>
         <div class="contact-grid">
-            <a href="https://t.me/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">✈</div>
-                <div class="contact-name">Telegram</div>
-            </a>
-            <a href="https://wa.me/79991234567" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">💬</div>
-                <div class="contact-name">WhatsApp</div>
-            </a>
-            <a href="https://vk.com/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">👥</div>
-                <div class="contact-name">ВКонтакте</div>
-            </a>
-            <a href="mailto:info@p11.bureau" class="contact-btn-card">
-                <div class="contact-icon">✉</div>
-                <div class="contact-name">Email</div>
-            </a>
+            <a id="tgOrderLink" href="https://t.me/p11lab" target="_blank" class="contact-btn-card"><div class="contact-icon">✈</div><div class="contact-name">Telegram</div></a>
+            <a href="https://wa.me/79991234567" target="_blank" class="contact-btn-card"><div class="contact-icon">💬</div><div class="contact-name">WhatsApp</div></a>
+            <a href="https://vk.com/p11lab" target="_blank" class="contact-btn-card"><div class="contact-icon">👥</div><div class="contact-name">ВКонтакте</div></a>
+            <a href="mailto:info@p11.bureau" class="contact-btn-card"><div class="contact-icon">✉</div><div class="contact-name">Email</div></a>
         </div>
-        
-        <div style="margin-top: 30px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">
-            Выберите удобный канал связи. Мы ответим вам в течение рабочего дня.
-        </div>
+        <div style="margin-top: 25px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">В Telegram откроется готовое сообщение с выбранным камнем. Ответим в течение рабочего дня.</div>
     </div>
 </div>
 
 <script>
     const cursor = document.getElementById('cursor');
     if (window.innerWidth > 1024) {
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
+        document.addEventListener('mousemove', (e) => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
     }
 
-    function openOrderModal() { document.getElementById('orderModal').style.display = 'flex'; }
+    const MEDIA_BY_VARIANT = {
+        'Аметист': {
+            desc: 'Природная эстетика бразильского аметиста и строгая цифровая дисциплина в одном объекте для вашего пространства.',
+            video: 'Vid2.mp4',
+            slides: ['INSP41.jpg', 'INSP51.jpg', 'INSP21.jpg'],
+            packaging: '4.jpg'
+        },
+        'Опалит': {
+            desc: 'Мягкое опаловое сияние натурального опалита и строгая цифровая дисциплина в одном объекте для вашего пространства.',
+            video: 'Vid2_opal.mp4',
+            slides: ['INSP41_opal.jpg', 'INSP51_opal.jpg', 'INSP21_opal.jpg'],
+            packaging: '4_opal.jpg'
+        }
+    };
+
+    let selectedVariant = 'Аметист';
+
+    function applyVariantMedia(variant) {
+        const data = MEDIA_BY_VARIANT[variant];
+        if (!data) return;
+
+        document.getElementById('heroDesc').innerText = data.desc;
+        document.getElementById('mobileVariantLabel').innerText = variant;
+
+        const videoEl = document.getElementById('heroVideo');
+        const sourceEl = document.getElementById('heroVideoSource');
+        if (sourceEl.getAttribute('src') !== data.video) {
+            sourceEl.setAttribute('src', data.video);
+            videoEl.load();
+            videoEl.play().catch(() => {});
+        }
+
+        data.slides.forEach((src, i) => {
+            const img = document.getElementById(`slideImg${i}`);
+            if (img) img.setAttribute('src', src);
+        });
+
+        const packagingImg = document.getElementById('packagingImg');
+        if (packagingImg) packagingImg.setAttribute('src', data.packaging);
+    }
+
+    function selectVariant(btn) {
+        selectedVariant = btn.dataset.variant;
+        document.querySelectorAll('.variant-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.variant === selectedVariant);
+        });
+        applyVariantMedia(selectedVariant);
+        updateOrderModalText();
+    }
+
+    function updateOrderModalText() {
+        document.getElementById('modalVariantText').innerText = `INSPIRATUS — ${selectedVariant}`;
+        const msg = encodeURIComponent(`Здравствуйте! Хочу заказать лампу Inspiratus (${selectedVariant}) за 12 000 ₽.`);
+        document.getElementById('tgOrderLink').href = `https://t.me/p11lab?text=${msg}`;
+    }
+
+    function openOrderModal() { updateOrderModalText(); document.getElementById('orderModal').style.display = 'flex'; }
     function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
 
-    if (window.innerWidth > 1024) {
-        document.querySelectorAll('a, button, select, input, .service-card, .scenario-card, .slide-arrow, .slider-dot, .terminal-open-btn, .terminal-rescan, .contact-btn-card').forEach(el => {
-            el.addEventListener('mouseenter', () => { 
-                cursor.style.transform = 'scale(5)'; 
-                cursor.style.background = 'rgba(139, 38, 53, 0.15)'; 
-                cursor.style.border = '1px solid var(--accent)'; 
-            });
-            el.addEventListener('mouseleave', () => { 
-                cursor.style.transform = 'scale(1)'; 
-                cursor.style.background = 'var(--accent)'; 
-                cursor.style.border = 'none'; 
-            });
-        });
-    }
-
-    // --- PHOTO SLIDER LOGIC ---
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
     const totalSlides = slides.length;
@@ -1111,102 +1048,51 @@
 
     function updateSlider() {
         track.style.transform = `translateX(-${currentSlide * 100}%)`;
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentSlide);
-        });
+        dots.forEach((dot, index) => dot.classList.toggle('active', index === currentSlide));
     }
-
-    function moveSlide(direction) {
-        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-        updateSlider();
-    }
-
-    function setSlide(index) {
-        currentSlide = index;
-        updateSlider();
-    }
+    function moveSlide(direction) { currentSlide = (currentSlide + direction + totalSlides) % totalSlides; updateSlider(); }
+    function setSlide(index) { currentSlide = index; updateSlider(); }
 
     let touchStartX = 0;
-    let touchEndX = 0;
     const sliderContainer = document.getElementById('showcaseSlider');
-
-    sliderContainer.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
+    sliderContainer.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     sliderContainer.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        if (Math.abs(touchStartX - touchEndX) > 40) {
-            moveSlide(touchStartX - touchEndX > 0 ? 1 : -1);
-        }
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) moveSlide(diff > 0 ? 1 : -1);
     }, { passive: true });
 
-    // --- LOCAL DEVICE CONTROL ---
     const STORAGE_KEY = 'p11_inspiratus_local_host';
     const ipInput = document.getElementById('localIpInput');
     const listEl = document.getElementById('list');
     const statusEl = document.getElementById('status');
 
-    function normalizeLocalHost(rawValue) {
-        let val = (rawValue || '').trim();
-        val = val.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
-        return val;
-    }
-
+    function normalizeLocalHost(rawValue) { return (rawValue || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, ''); }
     function isValidLocalHost(host) {
-        const ipv4Regex = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
-        const mdnsRegex = /^[a-zA-Z0-9-]+\.local$/;
-        return ipv4Regex.test(host) || mdnsRegex.test(host);
+        return /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/.test(host) || /^[a-zA-Z0-9-]+\.local$/.test(host);
     }
-
     function renderLocalDevice(host) {
         listEl.innerHTML = '';
-        if (!host) {
-            statusEl.innerText = 'LOCAL LINK READY';
-            statusEl.style.color = '#888';
-            return;
-        }
-
+        if (!host) { statusEl.innerText = 'LOCAL LINK READY'; statusEl.style.color = '#888'; return; }
         const url = `http://${host}/`;
-        statusEl.innerText = 'TARGET SET';
-        statusEl.style.color = 'var(--accent)';
-
+        statusEl.innerText = 'TARGET SET'; statusEl.style.color = 'var(--accent)';
         const card = document.createElement('div');
         card.className = 'terminal-device-card';
-        card.innerHTML = `
-            <div class="terminal-device-info">
-                <h4>INSPIRATUS // LOCAL</h4>
-                <p>${url}</p>
-            </div>
-            <a href="${url}" target="_blank" rel="noopener" class="terminal-open-btn">ОТКРЫТЬ ПАНЕЛЬ</a>
-        `;
+        card.innerHTML = `<div class="terminal-device-info"><h4>INSPIRATUS // LOCAL</h4><p>${url}</p></div><a href="${url}" target="_blank" rel="noopener" class="terminal-open-btn">ОТКРЫТЬ ПАНЕЛЬ</a>`;
         listEl.appendChild(card);
     }
-
     function saveLocalDevice(event) {
         event.preventDefault();
         const host = normalizeLocalHost(ipInput.value);
-        if (!isValidLocalHost(host)) {
-            statusEl.innerText = 'INVALID IP OR .LOCAL';
-            statusEl.style.color = '#d9534f';
-            return;
-        }
+        if (!isValidLocalHost(host)) { statusEl.innerText = 'INVALID IP OR .LOCAL'; statusEl.style.color = '#d9534f'; return; }
         ipInput.value = host;
         localStorage.setItem(STORAGE_KEY, host);
         renderLocalDevice(host);
     }
-
-    function clearLocalDevice() {
-        localStorage.removeItem(STORAGE_KEY);
-        ipInput.value = '';
-        renderLocalDevice('');
-    }
+    function clearLocalDevice() { localStorage.removeItem(STORAGE_KEY); ipInput.value = ''; renderLocalDevice(''); }
 
     const savedHost = localStorage.getItem(STORAGE_KEY) || '';
-    if (savedHost) {
-        ipInput.value = savedHost;
-        renderLocalDevice(savedHost);
-    }
+    if (savedHost) { ipInput.value = savedHost; renderLocalDevice(savedHost); }
+    updateOrderModalText();
 </script>
 </body>
 </html>
