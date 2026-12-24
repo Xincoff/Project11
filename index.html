@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>P—11 | БЮРО МЕЖДИСЦИПЛИНАРНОГО ИНЖЕНИРИНГА</title>
     
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -107,7 +107,7 @@
             font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; 
         }
         .hero-title { font-size: clamp(38px, 6vw, 95px); font-weight: 900; line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; }
-        .hero-sub { font-family: var(--font-classic); font-size: clamp(20px, 3.5vw, 32px); font-style: italic; color: #4A4947; margin-top: 35px; max-width: 850px; line-height: 1.25; }
+        .hero-sub { font-family: var(--font-classic); font-size: clamp(20px, 3.5vw, 32px); font-style: italic; color: var(--copy,#4A4947); margin-top: 35px; max-width: 850px; line-height: 1.25; }
         
         .hero-cta-group { display: flex; gap: 20px; align-items: center; margin-top: 40px; }
         .btn-main { 
@@ -139,7 +139,7 @@
         .benefit-item:last-child { border-right: none; }
         .benefit-icon { font-size: 26px; color: var(--accent); margin-bottom: 15px; }
         .benefit-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: -0.5px; }
-        .benefit-desc { font-size: 14px; color: #6E6D6A; }
+        .benefit-desc { font-size: 14px; color: var(--copy,#6E6D6A); }
 
         @media (max-width: 768px) {
             .benefits-strip { grid-template-columns: 1fr; }
@@ -156,7 +156,7 @@
         .about-container { max-width: 1200px; margin: 0 auto; }
         .about-intro-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: flex-start; margin-bottom: 60px; }
         .about-title { font-family: var(--font-classic); font-size: clamp(28px, 4vw, 44px); font-style: italic; line-height: 1.25; color: var(--fg); }
-        .about-desc { font-size: 16px; color: #555451; line-height: 1.6; }
+        .about-desc { font-size: 16px; color: var(--copy,#555451); line-height: 1.6; }
 
         /* Обыгрывание молодого бюро */
         .philosophy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 50px; }
@@ -168,7 +168,7 @@
         }
         .philosophy-tag { font-family: var(--font-tech); font-size: 11px; color: var(--accent); font-weight: 800; margin-bottom: 15px; display: block; }
         .philosophy-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
-        .philosophy-desc { font-size: 14px; color: #555451; line-height: 1.5; }
+        .philosophy-desc { font-size: 14px; color: var(--copy,#555451); line-height: 1.5; }
 
         @media (max-width: 1024px) {
             .about-section { padding: 60px 20px; }
@@ -203,7 +203,7 @@
         }
         .service-num { font-family: var(--font-tech); font-size: 12px; color: var(--accent); font-weight: 800; display: block; margin-bottom: 25px; }
         .service-title { font-size: 22px; font-weight: 800; margin-bottom: 15px; color: var(--fg); text-transform: uppercase; letter-spacing: -0.5px; }
-        .service-desc { font-size: 14px; color: #555451; line-height: 1.6; }
+        .service-desc { font-size: 14px; color: var(--copy,#555451); line-height: 1.6; }
 
         @media (max-width: 1024px) {
             .services-section { padding: 60px 20px; }
@@ -235,7 +235,7 @@
         }
         .method-num { font-family: var(--font-tech); font-size: 12px; color: var(--accent); font-weight: 800; margin-bottom: 20px; display: block; }
         .method-title { font-size: 18px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; }
-        .method-desc { font-size: 14px; color: #555451; line-height: 1.5; }
+        .method-desc { font-size: 14px; color: var(--copy,#555451); line-height: 1.5; }
 
         @media (max-width: 1024px) {
             .method-section { padding: 60px 20px; }
@@ -257,11 +257,11 @@
         .cta-title { font-size: clamp(32px, 5vw, 54px); font-weight: 900; text-transform: uppercase; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1px; }
 
         /* FOOTER */
-        footer { padding: 80px 40px; background: #111; color: #888; border-top: 1px solid #222; }
+        footer { padding: 80px 40px; background: #111; color: var(--quiet,#888); border-top: 1px solid #222; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         .footer-logo { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -2px; }
         .footer-links { display: flex; gap: 30px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 13px; transition: color 0.3s; }
+        .footer-links a { color: var(--quiet,#888); text-decoration: none; font-size: 13px; transition: color 0.3s; }
         .footer-links a:hover { color: #fff; }
 
         @media (max-width: 768px) {
@@ -277,7 +277,7 @@
             justify-content: center; backdrop-filter: blur(8px); 
         }
         .modal-content { 
-            background: #fff; border-radius: var(--radius-main); padding: 40px 30px; max-width: 500px; 
+            background: var(--sheet,#fff); border-radius: var(--radius-main); padding: 40px 30px; max-width: 500px; 
             width: 90%; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
             max-height: 90vh; overflow-y: auto;
         }
@@ -295,7 +295,7 @@
             position: absolute; top: 25px; right: 30px; background: transparent !important; 
             border: none !important; box-shadow: none !important; outline: none !important;
             padding: 0 !important; margin: 0 !important; font-family: var(--font-tech); 
-            font-size: 11px; color: #9E9D9A; cursor: pointer; letter-spacing: 1px;
+            font-size: 11px; color: var(--quiet,#9E9D9A); cursor: pointer; letter-spacing: 1px;
             text-transform: uppercase; transition: color 0.3s ease;
             -webkit-appearance: none; -moz-appearance: none; appearance: none;
         }
@@ -309,8 +309,8 @@
         }
     </style>
 <link rel="stylesheet" href="buttons.css">
-</head>
-<body>
+<link rel="stylesheet" href="Gesteresis/fonts/type.css"><link rel="stylesheet" href="ux.css"><script src="ux.js"></script></head>
+<body class="index">
 
 <div id="cursor"></div>
 
@@ -523,7 +523,7 @@
             
         </div>
         
-        <div style="margin-top: 30px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">
+        <div style="margin-top: 30px; font-family: var(--font-tech); font-size: 10px; color: var(--quiet,#888); text-transform: uppercase; text-align: center; line-height: 1.4;">
             Опишите задачу, условия эксплуатации, количество изделий и желаемый срок.
         </div>
     </div>

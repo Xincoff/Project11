@@ -6,9 +6,9 @@
     <title>P—11 | CARAVAN: АВТОНОМНАЯ ЛОГИСТИКА</title>
     
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
@@ -44,17 +44,17 @@
         .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
         .spec-item { padding: 40px; border-right: 1px solid var(--line); }
         .spec-item:last-child { border-right: none; }
-        .spec-label { font-family: var(--font-tech); font-size: 9px; color: #999; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; display: block; }
+        .spec-label { font-family: var(--font-tech); font-size: 9px; color: var(--quiet,#999); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; display: block; }
         .spec-value { font-size: 14px; font-weight: 800; text-transform: uppercase; }
 
         /* LOGIC SECTIONS */
         .logic-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); min-height: 60vh; }
         .logic-content { padding: 80px 40px; display: flex; flex-direction: column; justify-content: center; }
-        .logic-visual { background: #f9f9f9; display: flex; align-items: center; justify-content: center; padding: 40px; overflow: hidden; border-left: 1px solid var(--line); }
+        .logic-visual { background: var(--sheet,#f9f9f9); display: flex; align-items: center; justify-content: center; padding: 40px; overflow: hidden; border-left: 1px solid var(--line); }
         .logic-visual img { width: 100%; max-width: 600px; filter: contrast(1.1) brightness(0.95); }
 
         .section-h { font-family: var(--font-classic); font-size: 42px; font-style: italic; margin-bottom: 40px; line-height: 1.1; }
-        .section-p { font-size: 18px; color: #444; line-height: 1.6; margin-bottom: 30px; max-width: 500px; }
+        .section-p { font-size: 18px; color: var(--copy,#444); line-height: 1.6; margin-bottom: 30px; max-width: 500px; }
         
         /* LIST STYLE */
         .algo-list { list-style: none; margin-top: 20px; }
@@ -73,14 +73,14 @@
             #cursor { display: none; }
         }
     </style>
-</head>
-<body>
+<link rel="stylesheet" href="Gesteresis/fonts/type.css"><link rel="stylesheet" href="ux.css"><script src="ux.js"></script></head>
+<body class="caravan">
 
 <div id="cursor"></div>
 
 <header>
     <div style="font-weight:900; font-size:22px; letter-spacing:-1px; text-transform: lowercase;">p—11</div>
-    <a href="index.html" class="back-btn">← Терминал активов</a>
+    <a href="index.html" class="back-btn">← На главную</a>
 </header>
 
 <main>
@@ -119,7 +119,7 @@
         </div>
         <div class="logic-visual">
             <!-- Здесь должна быть твоя схема из PDF со 2 страницы (зоны покрытия) -->
-            <img src="caravan_zone.jpg" alt="Sensor Coverage Map">
+            <svg role="img" aria-label="Sensor Coverage Map" viewBox="0 0 360 220" fill="none" stroke="currentColor" stroke-width="2"><circle cx="180" cy="110" r="92"/><circle cx="180" cy="110" r="66"/><path d="M180 110L115 45A92 92 0 0 1 245 45Z" fill="currentColor" fill-opacity=".14"/><rect x="154" y="86" width="52" height="48" rx="8" fill="currentColor"/><path d="M40 110h280M180 8v204" stroke-dasharray="4 5"/></svg>
         </div>
     </section>
 
@@ -127,7 +127,7 @@
     <section class="logic-row">
         <div class="logic-visual" style="border-left: none; border-right: 1px solid var(--line);">
             <!-- Здесь можно поставить скриншот алгоритма или графа из QGIS -->
-            <img src="caravan_graph.jpg" alt="Navigation Graph">
+            <svg role="img" aria-label="Navigation Graph" viewBox="0 0 360 220" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 110L110 38L230 50L330 110L250 179L110 160Z M110 38L110 160L230 50L250 179" opacity=".4"/><path d="M30 110L110 160L230 50L330 110" stroke-width="5"/><circle cx="30" cy="110" r="9" fill="var(--bg)"/><circle cx="110" cy="38" r="9" fill="var(--bg)"/><circle cx="230" cy="50" r="9" fill="var(--bg)"/><circle cx="330" cy="110" r="9" fill="var(--bg)"/><circle cx="250" cy="179" r="9" fill="var(--bg)"/><circle cx="110" cy="160" r="9" fill="var(--bg)"/></svg>
         </div>
         <div class="logic-content">
             <h2 class="section-h">Интеллектуальная маршрутизация.</h2>
@@ -162,19 +162,19 @@
             </div>
         </div>
         <div class="logic-visual">
-             <img src="caravan_flow.jpg" alt="Resilience Flowchart">
+             <svg role="img" aria-label="Resilience Flowchart" viewBox="0 0 360 220" fill="none" stroke="currentColor" stroke-width="2"><path d="M48 80H298M298 80V150H150M165 135L150 150L165 165"/><circle cx="48" cy="80" r="11"/><circle cx="150" cy="80" r="11" fill="currentColor"/><path d="M288 70l20 20m0-20l-20 20"/><text x="150" y="53" font-size="13" font-family="Inter" text-anchor="middle" stroke="none" fill="currentColor">Последняя точка</text></svg>
         </div>
     </section>
 
     <!-- CTA -->
     <section style="padding: 150px 40px; text-align: center; border-bottom: 1px solid var(--line);">
         <p class="p-label" style="margin-bottom: 40px;">Заинтересованы в архитектуре?</p>
-        <a href="mailto:contact@project11.bureau?subject=Caravan Architecture Inquiry" class="btn-luxury" style="display:inline-block; text-decoration:none;">---</a>
+        <a href="https://t.me/p11lab?text=Caravan" class="btn-luxury" style="display:inline-block; text-decoration:none;">Обсудить Caravan ↗</a>
     </section>
 
     <footer>
         <div class="f-logo">p—11</div>
-        <p style="font-family: var(--font-tech); font-size: 10px; color: #555; letter-spacing: 5px; margin-top: 40px;">BUREAU OF STRATEGIC ENGINEERING // 2025</p>
+        <p style="font-family: var(--font-tech); font-size: 10px; color: var(--copy,#555); letter-spacing: 5px; margin-top: 40px;">BUREAU OF STRATEGIC ENGINEERING // 2025</p>
     </footer>
 </main>
 

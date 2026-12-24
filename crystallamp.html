@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INSPIRATUS | Световые арт-объекты от бюро P—11</title>
     
     <link rel="icon" type="image/jpeg" href="zagl.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -63,7 +63,7 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            background: rgba(250, 249, 245, 0.9); 
+            background: var(--bar-bg,#faf9f5ed); 
             backdrop-filter: blur(12px); 
             border-bottom: 1px solid var(--line);
         }
@@ -117,7 +117,7 @@
                 justify-content: space-between;
                 gap: 12px;
                 padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-                background: rgba(250, 249, 245, 0.96);
+                background: var(--bar-bg,#faf9f5ed);
                 backdrop-filter: blur(12px);
                 border-top: 1px solid var(--line);
             }
@@ -176,7 +176,7 @@
         }
         .hero-desc { 
             font-family: var(--font-classic); font-size: clamp(20px, 3vw, 30px); 
-            line-height: 1.25; color: #4A4947; margin-bottom: 24px; 
+            line-height: 1.25; color: var(--copy,#4A4947); margin-bottom: 24px; 
         }
 
         /* CONVERSION OFFER CONTROLS */
@@ -238,7 +238,7 @@
         .hero-kit-note {
             font-family: var(--font-tech);
             font-size: 11px;
-            color: #6E6D6A;
+            color: var(--copy,#6E6D6A);
             margin-bottom: 28px;
             line-height: 1.6;
         }
@@ -284,7 +284,7 @@
         .benefit-item:last-child { border-right: none; }
         .benefit-icon { font-size: 24px; color: var(--accent); margin-bottom: 15px; }
         .benefit-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-        .benefit-desc { font-size: 14px; color: #6E6D6A; }
+        .benefit-desc { font-size: 14px; color: var(--copy,#6E6D6A); }
 
         @media (max-width: 768px) {
             .benefits-strip { grid-template-columns: 1fr; }
@@ -300,7 +300,7 @@
 
         .showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 40px; }
         .showcase-text h3 { font-family: var(--font-classic); font-size: clamp(24px, 3vw, 42px); font-style: italic; line-height: 1.2; margin-bottom: 25px; }
-        .showcase-text p { color: #555451; font-size: 16px; margin-bottom: 20px; }
+        .showcase-text p { color: var(--copy,#555451); font-size: 16px; margin-bottom: 20px; }
         
         .showcase-visual { 
             border-radius: var(--radius-main); 
@@ -349,7 +349,7 @@
             transform: translateY(-50%);
             width: 44px;
             height: 44px;
-            background: rgba(255, 255, 255, 0.9);
+            background: var(--bar-bg,#faf9f5ed);
             backdrop-filter: blur(8px);
             border: 1px solid var(--line);
             border-radius: 50%;
@@ -410,7 +410,7 @@
         .packaging-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
         
         .packaging-media { 
-            border-radius: var(--radius-main); overflow: hidden; background: #fff; 
+            border-radius: var(--radius-main); overflow: hidden; background: var(--sheet,#fff); 
             box-shadow: 0 25px 50px rgba(139,38,53,0.1); 
         }
         .packaging-media img { width: 100%; height: auto; display: block; border-radius: var(--radius-main); }
@@ -521,7 +521,7 @@
             font-family: var(--font-tech);
             font-size: 11px; 
             letter-spacing: 3px; 
-            color: #888; 
+            color: var(--quiet,#888); 
             text-transform: uppercase; 
             transition: 0.3s;
             font-weight: 600;
@@ -622,7 +622,7 @@
             margin-top: 24px; 
             background: none; 
             border: none; 
-            color: #666; 
+            color: var(--copy,#666); 
             font-size: 11px; 
             cursor: pointer; 
             text-transform: uppercase; 
@@ -655,7 +655,7 @@
         .manual-step-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
         .manual-step-num { font-family: var(--font-tech); font-size: 12px; color: var(--accent); font-weight: 800; margin-bottom: 15px; display: block; }
         .manual-step-title { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
-        .manual-step-desc { font-size: 14px; color: #555451; line-height: 1.5; }
+        .manual-step-desc { font-size: 14px; color: var(--copy,#555451); line-height: 1.5; }
         .manual-step-desc code { font-family: var(--font-tech); background: var(--accent-light); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; }
 
         @media (max-width: 1024px) { .manual-section { padding: 48px 18px; } .manual-steps { grid-template-columns: 1fr 1fr; } }
@@ -669,28 +669,28 @@
         @media (max-width: 768px) { .about-section { padding: 60px 18px; } }
 
         /* SERVICES */
-        .services-section { padding: 80px 40px; background: #fff; text-align: center; border-bottom: 1px solid var(--line); }
+        .services-section { padding: 80px 40px; background: var(--sheet,#fff); text-align: center; border-bottom: 1px solid var(--line); }
         .services-container { max-width: 1200px; margin: 0 auto; }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 40px; }
         .service-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius-main); background: var(--card-bg); }
         .service-card.b2b-highlight { border: 2px solid var(--accent); background: var(--accent-light); }
         .service-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--fg); }
-        .service-desc { font-size: 14px; color: #6E6D6A; }
+        .service-desc { font-size: 14px; color: var(--copy,#6E6D6A); }
         @media (max-width: 1024px) { .services-section { padding: 52px 18px; } .services-grid { grid-template-columns: 1fr; gap: 18px; } }
 
         /* ORDER */
         .order-section { padding: 100px 40px; text-align: center; background: var(--bg); }
         .order-container { max-width: 650px; margin: 0 auto; }
         .price-tag { font-size: 30px; font-weight: 800; color: var(--accent); margin: 20px 0 15px; font-family: var(--font-tech); }
-        .order-kit-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-family: var(--font-tech); font-size: 11px; color: #6E6D6A; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .order-kit-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-family: var(--font-tech); font-size: 11px; color: var(--copy,#6E6D6A); margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.5px; }
         @media (max-width: 768px) { .order-section { padding: 60px 18px; } }
 
         /* FOOTER */
-        footer { padding: 80px 40px; background: #111; color: #888; border-top: 1px solid #222; }
+        footer { padding: 80px 40px; background: #111; color: var(--quiet,#888); border-top: 1px solid #222; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         .footer-logo { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -2px; }
         .footer-links { display: flex; gap: 30px; }
-        .footer-links a { color: #888; text-decoration: none; font-size: 13px; }
+        .footer-links a { color: var(--quiet,#888); text-decoration: none; font-size: 13px; }
         @media (max-width: 768px) { footer { padding: 50px 18px; } .footer-container { flex-direction: column; gap: 24px; text-align: center; } }
 
         /* MODAL */
@@ -700,7 +700,7 @@
             justify-content: center; backdrop-filter: blur(8px); padding: 16px;
         }
         .modal-content { 
-            background: #fff; border-radius: var(--radius-main); padding: 36px 26px; max-width: 500px; 
+            background: var(--sheet,#fff); border-radius: var(--radius-main); padding: 36px 26px; max-width: 500px; 
             width: 100%; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
             max-height: calc(100dvh - 32px); overflow-y: auto; 
         }
@@ -720,14 +720,14 @@
         .contact-name { font-family: var(--font-tech); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
         .modal-close-btn { 
             position: absolute; top: 20px; right: 24px; background: transparent; border: none;
-            font-family: var(--font-tech); font-size: 11px; color: #9E9D9A; cursor: pointer;
+            font-family: var(--font-tech); font-size: 11px; color: var(--quiet,#9E9D9A); cursor: pointer;
             letter-spacing: 1px; text-transform: uppercase; min-height: 36px;
         }
         @media (max-width: 480px) { .contact-grid { grid-template-columns: 1fr; } }
     </style>
 <link rel="stylesheet" href="buttons.css">
-</head>
-<body>
+<link rel="stylesheet" href="Gesteresis/fonts/type.css"><link rel="stylesheet" href="ux.css"><script src="ux.js"></script></head>
+<body class="crystallamp">
 
 <div id="cursor"></div>
 
@@ -744,7 +744,7 @@
         <a href="#services">Услуги</a>
     </nav>
     <div class="header-actions">
-        <a href="index.html" class="btn-header">
+        <a href="index.html" class="btn-header" aria-label="Вернуться к P—11">
             <span class="btn-header-back-text">← P-11</span>
             <span class="btn-header-back-arrow">←</span>
         </a>
@@ -781,7 +781,7 @@
             </div>
         </div>
         <div class="hero-media">
-            <video id="heroVideo" autoplay loop muted playsinline>
+            <video controls id="heroVideo" autoplay loop muted playsinline>
                 <source id="heroVideoSource" src="Vid2.mp4" type="video/mp4">
             </video>
         </div>
@@ -846,8 +846,8 @@
             <div>
                 <span class="section-tag">Комплектация</span>
                 <h2 class="section-title" style="margin-bottom:25px;">Футляр Tactical Box</h2>
-                <p style="font-size:17px; color:#555451; margin-bottom:20px;">В комплект входят светильник, кабель USB-C и механический футляр. Нажмите на ложемент, чтобы приподнять лампу над краем корпуса.</p>
-                <p style="font-size:17px; color:#555451; margin-bottom:25px;">Корпус Tactical Box напечатан из износостойкого композита, усилен элементами из угленаполненного PETG и снабжен встроенным пружинным лифтом. При мягком нажатии на ложемент, устройство плавно поднимается вам в руки.</p>
+                <p style="font-size:17px; color:var(--copy,#555451); margin-bottom:20px;">В комплект входят светильник, кабель USB-C и механический футляр. Нажмите на ложемент, чтобы приподнять лампу над краем корпуса.</p>
+                <p style="font-size:17px; color:var(--copy,#555451); margin-bottom:25px;">Корпус Tactical Box напечатан из износостойкого композита, усилен элементами из угленаполненного PETG и снабжен встроенным пружинным лифтом. При мягком нажатии на ложемент, устройство плавно поднимается вам в руки.</p>
             </div>
         </div>
     </section>
@@ -880,7 +880,7 @@
         <div class="terminal-container">
             <span class="section-tag" style="color: var(--accent-light);">Локальная сеть</span>
             <h2 class="section-title" style="color: #fff; margin-bottom: 20px;">Панель управления</h2>
-            <p style="color: #888; max-width: 640px; margin: 0 auto; font-size: 15px;">Укажите локальный IP-адрес лампы в вашей Wi-Fi сети (например, <code>192.168.3.25</code>) или используйте <code>192.168.4.1</code> в режиме точки доступа. <a style="color:inherit" href="find.html">Поиск лампы</a></p>
+            <p style="color: var(--quiet,#888); max-width: 640px; margin: 0 auto; font-size: 15px;">Укажите локальный IP-адрес лампы в вашей Wi-Fi сети (например, <code>192.168.3.25</code>) или используйте <code>192.168.4.1</code> в режиме точки доступа. <a style="color:inherit" href="find.html">Поиск лампы</a></p>
             <div class="radar-box">
                 <div class="scanner" id="scannerCircle"><div id="status">LOCAL LINK READY</div></div>
                 <form class="local-ip-form" onsubmit="saveLocalDevice(event)">
@@ -921,7 +921,7 @@
         <div class="services-container">
             <span class="section-tag">Для бизнеса</span>
             <h2 class="section-title">Индивидуальные решения</h2>
-            <p style="font-size:16px; color:#6E6D6A; margin-top:15px;">Мы адаптируем наши технологии под ваши задачи — от брендированных партий до интерьерных инсталляций.</p>
+            <p style="font-size:16px; color:var(--copy,#6E6D6A); margin-top:15px;">Мы адаптируем наши технологии под ваши задачи — от брендированных партий до интерьерных инсталляций.</p>
             <div class="services-grid">
                 <div class="service-card b2b-highlight"><h3 class="service-title">INSPIRATUS для бизнеса</h3><p class="service-desc">Для корпоративной партии можно согласовать гравировку, автономное питание и фирменные режимы свечения.</p></div>
                 <div class="service-card"><h3 class="service-title">Интеграция вашего кристалла</h3><p class="service-desc">Мы спроектируем устройство под ваш собственный кристалл. Точный расчет преломления и прозрачности материала позволит создать гармоничный и персональный сценарий свечения.</p></div>
@@ -934,7 +934,7 @@
         <div class="order-container">
             <span class="section-tag">Приобретение</span>
             <h2 class="section-title" style="margin-top:10px;">Заказать Inspiratus</h2>
-            <p style="font-size:17px; color:#555451; margin-top:15px;">Укажите количество и город доставки. Наличие камня, дату отправки и стоимость доставки уточним при заказе.</p>
+            <p style="font-size:17px; color:var(--copy,#555451); margin-top:15px;">Укажите количество и город доставки. Наличие камня, дату отправки и стоимость доставки уточним при заказе.</p>
             <div class="price-tag">12 000 ₽</div>
             <div class="order-kit-list"><span>• Лампа Inspiratus</span><span>• Tactical Box</span><span>• Кабель USB-C</span><span>• Гарантия 1 год</span></div>
             <div class="variant-selector" style="justify-content: center; margin-bottom: 30px;">
@@ -972,7 +972,7 @@
             <a href="https://vk.com/p11lab" target="_blank" rel="noopener" class="contact-btn-card">ВКонтакте ↗</a>
             
         </div>
-        <div style="margin-top: 25px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">В Telegram откроется сообщение с выбранным камнем. Добавьте количество и город доставки.</div>
+        <div style="margin-top: 25px; font-family: var(--font-tech); font-size: 10px; color: var(--quiet,#888); text-transform: uppercase; text-align: center; line-height: 1.4;">В Telegram откроется сообщение с выбранным камнем. Добавьте количество и город доставки.</div>
     </div>
 </div>
 

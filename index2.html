@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>P—11 | ОБЪЕКТЫ ИНЖЕНЕРНОГО ПРЕВОСХОДСТВА</title>
     
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -44,14 +44,14 @@
         /* HERO */
         .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; border-bottom: 2px solid var(--fg); }
         .hero-title { font-size: clamp(60px, 18vw, 300px); font-weight: 900; line-height: 0.75; letter-spacing: -0.07em; text-transform: uppercase; }
-        .hero-sub { font-family: var(--font-classic); font-size: clamp(24px, 5vw, 36px); font-style: italic; color: #444; margin-top: 40px; max-width: 700px; line-height: 1.1; }
+        .hero-sub { font-family: var(--font-classic); font-size: clamp(24px, 5vw, 36px); font-style: italic; color: var(--copy,#444); margin-top: 40px; max-width: 700px; line-height: 1.1; }
 
         /* STRATEGIC GRAPH */
-        .graph-section { padding: 100px 0; border-bottom: 1px solid var(--line); background: #fff; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .graph-section { padding: 100px 0; border-bottom: 1px solid var(--line); background: var(--sheet,#fff); overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .graph-label { font-family: var(--font-tech); font-size: 10px; color: var(--gucci-red); text-align: center; margin-bottom: 60px; letter-spacing: 5px; font-weight: 800; }
         .main-graph { min-width: 1200px; height: auto; margin: 0 auto; display: block; }
         
-        .path-line { stroke: #D0D0D0; stroke-width: 1.5; fill: none; transition: 0.5s ease; stroke-dasharray: 6; }c
+        .path-line { stroke: #D0D0D0; stroke-width: 1.5; fill: none; transition: 0.5s ease; stroke-dasharray: 6; }
         .node { fill: var(--fg); stroke: var(--bg); stroke-width: 3; r: 6; transition: 0.4s; }
         .node-project { r: 8; cursor: pointer; }
         .node-hitbox { r: 35; fill: transparent; cursor: pointer; pointer-events: all; }
@@ -67,14 +67,14 @@
 
         /* PROJECT ROW */
         .project-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); min-height: 80vh; scroll-margin-top: 100px; }
-        .p-visual { background: #F0F0F0; overflow: hidden; position: relative; min-height: 400px; }
+        .p-visual { background: var(--sheet,#F0F0F0); overflow: hidden; position: relative; min-height: 400px; }
         .p-visual img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 2s ease; }
         .project-row:hover .p-visual img { filter: grayscale(0); transform: scale(1.05); }
 
-        .p-info { padding: 60px 40px; display: flex; flex-direction: column; justify-content: center; background: #fff; }
+        .p-info { padding: 60px 40px; display: flex; flex-direction: column; justify-content: center; background: var(--sheet,#fff); }
         .p-id { font-family: var(--font-tech); font-size: 11px; color: var(--gucci-red); margin-bottom: 30px; font-weight: 800; letter-spacing: 3px; }
         .p-name { font-size: clamp(34px, 6vw, 80px); font-weight: 900; text-transform: uppercase; line-height: 0.85; letter-spacing: -0.05em; margin-bottom: 30px; }
-        .p-desc { font-family: var(--font-classic); font-size: clamp(20px, 3vw, 26px); color: #333; line-height: 1.2; max-width: 500px; }
+        .p-desc { font-family: var(--font-classic); font-size: clamp(20px, 3vw, 26px); color: var(--copy,#333); line-height: 1.2; max-width: 500px; }
 
         .btn-luxury { 
             margin-top: 50px; padding: 20px 50px; background: var(--fg); color: #fff;
@@ -95,14 +95,14 @@
         footer { padding: 100px 40px; background: var(--fg); color: var(--bg); text-align: center; }
         .f-logo { font-size: clamp(50px, 20vw, 300px); font-weight: 900; letter-spacing: -0.08em; line-height: 0.7; }
     </style>
-</head>
-<body>
+<link rel="stylesheet" href="Gesteresis/fonts/type.css"><link rel="stylesheet" href="ux.css"><script src="ux.js"></script></head>
+<body class="index2">
 
 <div id="cursor"></div>
 
 <header>
     <div class="logo-type">p—11 bureau</div>
-    <div class="nav-status">strategic.control // active</div>
+    <div class="nav-status"><a href="projects.html" style="color:inherit">Каталог продукции</a></div>
 </header>
 
 <div class="wrapper">
@@ -136,7 +136,7 @@
                 <g class="node-group">
                     <circle cx="100" cy="50" class="node node-project" onclick="scrollToProject('placeholder')" />
                     <circle cx="100" cy="50" class="node-hitbox" onclick="scrollToProject('placeholder')" />
-                    <text x="85" y="45" text-anchor="end">Заглушка</text>
+                    <text x="85" y="45" text-anchor="end">Альбатрос</text>
                     <circle cx="150" cy="150" class="node node-project" onclick="scrollToProject('catcher')" />
                     <circle cx="150" cy="150" class="node-hitbox" onclick="scrollToProject('catcher')" />
                     <text x="135" y="145" text-anchor="end">Catcher</text>
@@ -180,12 +180,12 @@
     </div>
 
     <article id="placeholder" class="project-row reveal">
-        <div class="p-visual"><img src="zagl.jpg" alt="Заглушка"></div>
+        <div class="p-visual"><img src="zagl.jpg" alt="Альбатрос"></div>
         <div class="p-info">
             <span class="p-id">obj.001</span>
-            <h2 class="p-name">Заглушка</h2>
+            <h2 class="p-name">Альбатрос</h2>
             <p class="p-desc">Модернизация планера БПЛА. Реконструкция геометрии Class-A и проектирование оснастки в NX.</p>
-            <a href="albatros.html" class="btn-luxury">Dossier</a>
+            <a href="https://t.me/p11lab?text=albatros" class="btn-luxury">Запросить описание ↗</a>
         </div>
     </article>
 
@@ -205,7 +205,7 @@
             <span class="p-id">obj.003</span>
             <h2 class="p-name">Rocket Brain</h2>
             <p class="p-desc">Система активной гиростабилизации вектора тяги для аэрокосмических прототипов.</p>
-            <a href="rockets.html" class="btn-luxury">Dossier</a>
+            <a href="https://t.me/p11lab?text=rockets" class="btn-luxury">Запросить описание ↗</a>
         </div>
     </article>
 
@@ -221,12 +221,12 @@
             <span class="p-id">obj.004</span>
             <h2 class="p-name">Sollers Bus</h2>
             <p class="p-desc">Реверс-инжиниринг несущих рам пассажирского транспорта на основе 3D-сканирования.</p>
-            <a href="sollers.html" class="btn-luxury">Dossier</a>
+            <a href="https://t.me/p11lab?text=sollers" class="btn-luxury">Запросить описание ↗</a>
         </div>
     </article>
 
     <article id="turbine" class="project-row reveal">
-        <div class="p-visual"><img src="turbine.jpg" alt="Turbine"></div>
+        <div class="p-visual"><img src="vortex.jpg" alt="Turbine"></div>
         <div class="p-info">
             <span class="p-id">obj.005</span>
             <h2 class="p-name">Vortex</h2>
@@ -241,7 +241,7 @@
             <span class="p-id">obj.006</span>
             <h2 class="p-name">Tooling CAD</h2>
             <p class="p-desc">Генеративный алгоритм проектирования металлорежущего инструмента по ГОСТу.</p>
-            <a href="milling.html" class="btn-luxury">Dossier</a>
+            <a href="https://t.me/p11lab?text=milling" class="btn-luxury">Запросить описание ↗</a>
         </div>
     </article>
 
