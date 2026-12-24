@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>P—11 | GESTERESIS: ОБЪЕКТ 005</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesteresis — виброакустическая диагностика станков ЧПУ | P—11</title><meta name="description" content="Контроль состояния станков по вибрации и звуку. Панель мониторинга, расчёт стоимости простоев и условия пилотного проекта.">
     
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    
+    
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -256,155 +256,109 @@
             .contact-btn-card { padding: 18px 15px; }
             .modal-close-btn { top: 20px; right: 20px; }
         }
-    </style>
-</head>
+    html{scroll-padding-top:100px}
+body,body input{cursor:auto}body a,body button,summary{cursor:pointer}#cursor{display:none}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.gs{max-width:1400px;margin:auto;padding:0 40px}
+.gs section{padding:clamp(50px,6vw,90px) 0;border-bottom:1px solid var(--line)}
+.band,.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;align-items:center}
+.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.gs p{line-height:1.65;color:#504e49;margin:15px 0 22px;max-width:70ch}
+.gs h3,.gs h4,.gs strong{letter-spacing:-.03em}.gs h3{font-size:21px}
+.gs h4{margin-top:24px;color:var(--accent)}
+.gs .section-h{max-width:820px}
+.sheet,.plans article{border:1px solid var(--line);border-radius:16px;background:white;padding:clamp(22px,3vw,44px)}
+.gs article p:last-child,.sheet p:last-child{margin-bottom:0}
+.gs strong{font-size:clamp(24px,2.4vw,36px);display:block;overflow-wrap:anywhere}
+.gs .fine{font-size:14px;color:#625c56}
+.result{background:#f4ebe8}.result strong{color:var(--accent)}
+.gs label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;margin-top:12px}
+.gs input{min-width:0;width:32%;border-radius:10px;border:1px solid #bcb7b0;padding:12px;font:inherit}
+.gs input:invalid{outline:2px solid #8b2635}
+.gs details{border-top:1px solid var(--line);padding:22px 0}
+.gs summary{font-weight:600;font-size:18px}
+.gs hr{border:0;border-top:1px solid #d6c6bf}
+@media(max-width:1024px){.links{justify-content:center}.gs{padding:0 20px}.band,.plans{grid-template-columns:100%;gap:20px}.p-hero{min-height:0}.hero-visual{max-width:540px}}
+@media(max-width:580px){.links a{width:100%}.p-title{font-size:10vw}.p-label{letter-spacing:2px}.gs label{font-size:14px}.gs input{width:37%}.spec-item{padding:18px 10px}.spec-value{font-size:12px}.spec-label{letter-spacing:1px}.specs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-section{padding-inline:18px}.cta-section .section-h{font-size:25px}header .logo-type{font-size:18px}header .header-actions{gap:5px}header .btn-header{padding:9px 7px;font-size:10px}}
+@media(max-width:365px){header .logo-type{font-size:15px}header{padding-inline:10px}}
+</style>
+<link rel="stylesheet" href="buttons.css">
+<link rel="stylesheet" href="Gesteresis/fonts/type.css"><link rel="stylesheet" href="Gesteresis/assets/hero.css"><script defer src="Gesteresis/assets/hero.js"></script></head>
 <body>
 
 <div id="cursor"></div>
 
 <header>
-    <div class="logo-group">
+    <div class="logo-group" style="position:relative"><a href="index.html" aria-label="Бюро P—11" style="position:absolute;inset:0"></a>
         <div class="logo-dot"></div>
         <div class="logo-type">p—11 bureau</div>
     </div>
-    <nav>
-        <a href="index.html#about">О бюро</a>
-        <a href="index.html#services">Услуги</a>
-        <a href="index.html#method">Протокол</a>
-    </nav>
+    <nav><a href="#system">Система</a><a href="#estimate">Расчёт</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></nav>
     <div class="header-actions">
-        <a href="projects.html" class="btn-header">Портфолио</a>
-        <a href="javascript:void(0)" onclick="openOrderModal()" class="btn-header primary">Связаться</a>
+        <a href="projects.html" class="btn-header">Продукты</a>
+        <a href="#pilot" class="btn-header primary">Связаться</a>
     </div>
 </header>
 
 <main>
-    <!-- HERO SECTION -->
+    
     <section class="p-hero">
         <div class="hero-text">
-            <span class="p-label">INDUSTRIAL IOT // OBJ.005</span>
+            <span class="p-label">ПРОМЫШЛЕННЫЙ МОНИТОРИНГ  /  011</span>
             <h1 class="p-title">Gesteresis</h1>
-            <p class="p-sub">Программно-аппаратный комплекс предиктивного мониторинга и виброакустической диагностики станков ЧПУ в реальном времени.</p>
+            <p class="p-sub">Виброакустическая диагностика станков с ЧПУ. Сравнивайте звук и вибрацию с обычным режимом работы, чтобы вовремя назначить осмотр узла.</p><div class="links"><a href="#pilot" class="btn-main">Обсудить пилот ↘</a><a href="Gesteresis/cabinet.html#/dashboard" class="btn-secondary">Кабинет ↗</a></div>
         </div>
-        <div class="hero-visual">
-            <img src="gesteresis.jpg" alt="Модуль мониторинга Gesteresis">
-        </div>
+        <div class="still" aria-hidden="true"><img src="Gesteresis/assets/gesteresis.jpg" alt=""></div><button hidden class="film-toggle" type="button">Пауза</button>
     </section>
 
-    <!-- SPECS -->
-    <section class="specs-grid">
-        <div class="spec-item">
-            <span class="spec-label">Core SoC</span>
-            <div class="spec-value">ESP32 Dual-Core</div>
-        </div>
-        <div class="spec-item">
-            <span class="spec-label">Sensing Array</span>
-            <div class="spec-value">Vibration & Acoustic</div>
-        </div>
-        <div class="spec-item">
-            <span class="spec-label">Mounting</span>
-            <div class="spec-value">Non-invasive Magnetic</div>
-        </div>
-        <div class="spec-item">
-            <span class="spec-label">Integration</span>
-            <div class="spec-value">Secure MQTT / IoT Server</div>
-        </div>
-    </section>
-
-    <!-- INTRODUCTORY / WHAT IS IT -->
-    <section class="content-row">
-        <div class="text-block">
-            <h2 class="section-h">Что такое платформа Gesteresis?</h2>
-            <p class="section-p"><b>Gesteresis</b> — это готовая экосистема, состоящая из компактных беспроводных датчиков-регистраторов и защищенной серверной платформы аналитики. Система непрерывно улавливает тончайшие акустические колебания и вибрации процесса резания металла, формируя уникальный цифровой профиль («цифровой паспорт») работы каждого станка.</p>
-            <p class="section-p">Благодаря комбинированному анализу шумов на базе микроконтроллера <b>ESP32</b>, платформа выявляет микроповреждения и аномалии узлов станка еще до того, как они приведут к поломке инструмента, браку деталей или дорогостоящему простою всего предприятия.</p>
-        </div>
-        <div class="visual-block">
-            <!-- Место под технологическую диаграмму / график процесса резания -->
-            <img src="gesteresis.jpg" alt="Анализ сигналов резания Gesteresis">
-        </div>
-    </section>
-
-    <!-- PROBLEM & SOLUTION -->
-    <section class="content-row reverse">
-        <div class="visual-block" style="background:#050505;">
-            <!-- График структуры прохождения предупреждений -->
-            <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px; color:#fff; text-align:center;">
-                <span style="font-family:var(--font-tech); font-size:10px; color:var(--accent); letter-spacing:2px; margin-bottom:15px;">FLOW DIAGRAM</span>
-                <p style="font-size:14px; font-weight:600; max-width:400px; line-height:1.4;">Станок ➔ Акустический/Вибро датчик ➔ ESP32-контроллер ➔ IoT-сервер ➔ База данных ➔ Предупреждение о поломке</p>
-            </div>
-        </div>
-        <div class="text-block">
-            <h2 class="section-h">Устранение слепых зон станочного парка.</h2>
-            <p class="section-p">Большинство малых и средних машиностроительных производств сталкиваются с <b>внезапными поломками оборудования</b> и субъективным контролем износа инструмента. Традиционные системы мониторинга слишком дороги, сложны во внедрении и требуют глубокого вмешательства в электрику станка.</p>
-            <p class="section-p"><b>Gesteresis</b> решает эти проблемы. Датчики монтируются на магниты за 10 секунд без остановки производства и предупреждают о поломках инструмента до того, как они произойдут.</p>
-        </div>
-    </section>
-
-    <!-- DETAILED ANATOMY -->
-    <section class="content-row">
-        <div class="text-block">
-            <h2 class="section-h">Прецизионная аппаратная компоновка.</h2>
-            <p class="section-p">Мы спроектировали датчик в компактном герметичном корпусе, который устанавливается на ответственные узлы станка без изменения его конструкции с помощью мощных <b>неодимовых магнитов</b>.</p>
-            <p class="section-p">Внутри расположен прецизионный акселерометр и акустический сенсор, обрабатываемые двухъядерным контроллером ESP32 для локальной фильтрации шумов.</p>
-            
-            <div class="anatomy-list">
-                <span class="spec-label">Архитектура модуля</span>
-                <div class="anatomy-item">Контроллер <span>ESP32</span></div>
-                <div class="anatomy-item">Вибродатчик <span>Высокочувствительный акселерометр</span></div>
-                <div class="anatomy-item">Акустический модуль <span>Цифровой микрофон</span></div>
-                <div class="anatomy-item">Корпус <span>Ударопрочный с магнитами</span></div>
-            </div>
-        </div>
-        <div class="visual-block">
-            <!-- Место под 3D рендер компоновки датчика -->
-            <img src="gesteresis.jpg" alt="Внутренняя компоновка датчика Gesteresis">
-        </div>
-    </section>
-
-    <!-- TARGET CONTROL NODES -->
-    <section class="content-row reverse">
-        <div class="visual-block">
-            <!-- Место под схему расположения датчиков на токарном/фрезерном станке -->
-            <img src="gesteresis.jpg" alt="Схема размещения Gesteresis на станке с ЧПУ">
-        </div>
-        <div class="text-block">
-            <h2 class="section-h">Контроль критических узлов оборудования.</h2>
-            <p class="section-p">Система Gesteresis монтируется непосредственно на участки, подверженные наибольшему износу и механическим нагрузкам при обработке деталей:</p>
-            <p class="section-p"><b>Шпиндель</b> — контроль биения, перегрева подшипников и дисбаланса патрона.<br><b>Задняя бабка</b> — отслеживание соосности и стабильности подпора заготовки.<br><b>Револьверная головка</b> — мониторинг качества позиционирования и сколов резцов.</p>
-        </div>
-    </section>
-
-    <!-- SCIENTIFIC PEDIGREE (KFU RESEARCH) -->
-    <section class="publications-section">
-        <div class="publications-container">
-            <span class="p-label" style="text-align: center;">Академический задел</span>
-            <h2 class="section-h" style="text-align: center; font-style: normal; text-transform: uppercase;">Научная база проекта</h2>
-            <p class="section-p" style="text-align: center; max-width: 700px; margin: 0 auto 40px;">Алгоритмы фильтрации шумов и предиктивного анализа Gesteresis опираются на фундаментальные исследования ведущих научных сотрудников кафедры цифровых машиностроительных производств Набережночелнинского института КФУ:</p>
-            
-            <div class="pub-list">
-                <!-- Pub 1 -->
-                <div class="pub-item">
-                    <div class="pub-authors">Р. М. Хусаинов, И. В. Авдеев, П. Н. Крестьянинов, Д. Д. Сафин</div>
-                    <h4 class="pub-title">«Оптимизация режимов резания с применением виброакустической диагностики»</h4>
-                    <p class="pub-meta">Альметьевский государственный нефтяной институт, 2018 г.</p>
-                </div>
-                <!-- Pub 2 -->
-                <div class="pub-item">
-                    <div class="pub-authors">Р. М. Хусаинов, Д. Д. Сафин, С. М. Петров [и др.]</div>
-                    <h4 class="pub-title">«Идентификация и применение цифровой модели динамической системы станка для повышения эффективности процесса обработки»</h4>
-                    <p class="pub-meta">Научно-технический вестник Поволжья, 2022 г.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- B2B CALL TO ACTION / PILOT ENTRY -->
-    <section class="cta-section">
+    
+    <section class="specs-grid" aria-label="Параметры системы">
+<div class="spec-item"><span class="spec-label">Датчики</span><div class="spec-value">Вибрация и звук</div></div>
+<div class="spec-item"><span class="spec-label">Крепление</span><div class="spec-value">Магнитное</div></div>
+<div class="spec-item"><span class="spec-label">Контроллер</span><div class="spec-value">ESP32-S3</div></div>
+<div class="spec-item"><span class="spec-label">Телеметрия</span><div class="spec-value">Wi-Fi / MQTT</div></div></section>
+<div class="gs">
+<section class="band" id="system"><div><span class="p-label">01 / ПРИНЦИП РАБОТЫ</span><h2 class="section-h">Как заметить отклонение в работе станка</h2><p>Например, при обработке одной и той же детали на тех же оборотах меняется характер вибрации шпинделя. Gesteresis помогает увидеть, когда началось изменение и повторяется ли оно от смены к смене.</p><p>В личном кабинете можно изучить графики, открыть карточку узла и перейти к настройкам калибровки.</p><a class="btn-main" href="Gesteresis/cabinet.html#/dashboard">Открыть панель ↗</a></div>
+<div class="sheet"><h3>От датчика до решения</h3>
+<h4>Сбор сигнала</h4><p>Акселерометр и микрофон регистрируют вибрацию и звук в точке установки. Для контроля выбирают шпиндельный узел, заднюю бабку или револьверную головку.</p>
+<h4>Сравнение с эталоном</h4><p>При калибровке контроллер формирует профиль штатной работы. Индекс Dₘ показывает, насколько текущие измерения отличаются от него.</p>
+<h4>Проверка инженером</h4><p>Если индекс превышает порог, инженер сверяет график с режимом резания, сменой инструмента и записями службы ремонта.</p></div></section>
+<section id="plans"><span class="p-label">02 / ПОДПИСКА</span><h2 class="section-h">Варианты для вашего участка</h2>
+<div class="plans"><article><h3>Базовый цех</h3><p>До 5 узлов</p><strong>4 900 ₽</strong> за месяц<p>Телеметрия и журнал событий для пилотного участка.</p></article>
+<article><h3>Промышленный</h3><p>До 25 узлов</p><strong>24 900 ₽</strong> за 6 месяцев<p>Анализ истории смен и уточнение моделей на сервере.</p></article>
+<article><h3>Корпоративный</h3><p>Без ограничения узлов</p><strong>44 900 ₽</strong> за год<p>Несколько участков, централизованное обновление и поддержка.</p></article></div>
+<p class="fine">Предварительные тарифы платформы. Состав поставки, стоимость приборов и условия внедрения согласуем при подготовке пилота.</p></section>
+<section id="estimate" class="band"><div><span class="p-label">03 / КАЛЬКУЛЯТОР</span><h2 class="section-h">Какой простой нужно предотвратить, чтобы покрыть подписку?</h2>
+<p>Введите данные своего участка. Для расчёта принимаем один узел на станок. Долю простоев, которую удастся предотвратить, задаёте вы.</p>
+<div id="inputs"><label>Станков <input type="number" min="1" max="10000" value="10" required></label>
+<label>Часов простоя на станок в год <input type="number" min="0" max="8760" step="any" value="12" required></label>
+<label>Потери за час, ₽ <input type="number" min="1" max="1000000000" step="any" value="3500" required></label>
+<label>Предотвратимая доля, % <input type="number" min="0" max="100" step="any" value="20" required></label></div></div>
+<div class="sheet result" aria-live="polite"><span class="p-label">СЦЕНАРИЙ НА ГОД</span><div id="output"></div><p class="fine">Из стоимости предотвращённых простоев вычитаем годовую подписку. Оборудование, монтаж и обслуживание в расчёт не входят. Это сценарная оценка.</p></div></section>
+<section><span class="p-label">04 / ВНЕДРЕНИЕ</span><h2 class="section-h">Что проверим на пилоте</h2><div class="plans">
+<article><h3>01. Подготовка</h3><p>Выберем станки с повторяемыми операциями. Согласуем места установки датчиков, доступ к сети и критерии оценки.</p></article>
+<article><h3>02. Калибровка</h3><p>Запишем штатные циклы для выбранных режимов обработки. Сравним сигнал до и после плановой смены инструмента.</p></article>
+<article><h3>03. Оценка</h3><p>Сопоставим предупреждения с журналом ремонтов. Разберём ложные срабатывания и уточним расчёт для всего парка.</p></article></div></section>
+<section id="faq"><span class="p-label">05 / ВОПРОСЫ</span><h2 class="section-h">До подключения приборов</h2>
+<details><summary>Нужно ли менять конструкцию станка?</summary><p>Для установки датчика предусмотрено магнитное крепление. При подготовке участка проверим материал поверхности, доступ к узлу и требования предприятия к монтажу.</p></details>
+<details><summary>Что произойдёт при потере связи?</summary><p>Расчёт индекса предусмотрен на самом контроллере. Для передачи показаний в кабинет потребуется сеть. Поведение при обрыве связи и восстановление истории нужно проверить на пилоте.</p></details>
+<details><summary>Как учитывать разные детали и обороты?</summary><p>Сравниваем сопоставимые операции. При изменении инструмента, заготовки или оборотов проверяем, подходит ли текущий профиль и нужна ли повторная калибровка.</p></details>
+<details><summary>Что означает тревога на графике?</summary><p>Индекс вышел за установленный порог. По одному сигналу нельзя определить конкретную поломку. Причину устанавливает специалист по обслуживанию.</p></details></section></div>
+<section id="pilot" class="cta-section">
         <div class="cta-container">
-            <span class="p-label">Acquisition & Pilot Integration</span>
+            <span class="p-label">P—11  /  ВНЕДРЕНИЕ</span>
             <h2 class="section-h" style="font-style: normal; text-transform: uppercase; letter-spacing: -1px;">Запуск пилотного проекта</h2>
-            <p class="section-p" style="margin-bottom: 40px;">Мы предлагаем проведение пилотного развертывания системы Gesteresis на парке станков вашего предприятия (от 5 до 100 единиц) для оценки экономического эффекта и снижения простоев.</p>
-            <a href="javascript:void(0)" onclick="openOrderModal()" class="btn-luxury">Связаться с инженерами</a>
+            <p class="section-p" style="margin-bottom: 40px;">Готовим пилот для участков с ЧПУ. Укажите модели и количество станков, типовые операции и признаки неисправностей, которые важно заметить. Если есть журнал простоев, опишите, какие данные в нём доступны.</p>
+            <div class="contact-grid">
+            
+            <a href="https://t.me/p11lab?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B8%D0%BB%D0%BE%D1%82%20Gesteresis." target="_blank" rel="noopener" class="contact-btn-card">Написать в Telegram ↗</a>
+            
+            
+            
+            <a href="https://vk.com/p11lab" target="_blank" rel="noopener" class="contact-btn-card">ВКонтакте ↗</a>
+            
+            
+        </div>
         </div>
     </section>
 </main>
@@ -413,89 +367,30 @@
     <div class="footer-container">
         <div>
             <div class="footer-logo">p—11</div>
-            <p style="font-size: 11px; margin-top: 10px; font-family: var(--font-tech);">NO COMPROMISE IN ENGINEERING // 2025</p>
+            <p style="font-size: 11px; margin-top: 10px; font-family: var(--font-tech);">ИНЖЕНЕРНОЕ БЮРО P—11</p>
         </div>
         <div class="footer-links">
             <a href="index.html#services">Направления</a>
-            <a href="projects.html">Активы</a>
-            <a href="javascript:void(0)" onclick="openOrderModal()">Контакты</a>
+            <a href="projects.html">Продукты</a>
+            <a href="#pilot">Контакты</a>
         </div>
     </div>
 </footer>
 
-<!-- ORDER MODAL (RE-DESIGNED FOR CHANNELS OF COMMUNICATION) -->
-<div id="orderModal" class="modal-overlay">
-    <div class="modal-content">
-        <button onclick="closeOrderModal()" class="modal-close-btn">[ ЗАКРЫТЬ ]</button>
-        
-        <div style="margin-bottom: 25px;">
-            <span class="section-tag" style="font-size:10px;">Форма связи</span>
-            <h3 style="font-size:24px; font-weight:800; text-transform:uppercase; margin-top:5px;">Связаться с бюро</h3>
-        </div>
 
-        <div class="contact-grid">
-            <!-- Telegram -->
-            <a href="https://t.me/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">✈</div>
-                <div class="contact-name">Telegram</div>
-            </a>
-            <!-- WhatsApp -->
-            <a href="https://wa.me/79991234567" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">💬</div>
-                <div class="contact-name">WhatsApp</div>
-            </a>
-            <!-- VK -->
-            <a href="https://vk.com/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">👥</div>
-                <div class="contact-name">ВКонтакте</div>
-            </a>
-            <!-- Email -->
-            <a href="mailto:info@p11.bureau" class="contact-btn-card">
-                <div class="contact-icon">✉</div>
-                <div class="contact-name">Email</div>
-            </a>
-        </div>
-        
-        <div style="margin-top: 30px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">
-            Выберите удобный канал связи. Мы ответим вам в течение рабочего дня.
-        </div>
-    </div>
-</div>
-
-<script>
-    // Управление курсором
-    const cursor = document.getElementById('cursor');
-    if (window.innerWidth > 1024) {
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
-    }
-
-    // Modal Control
-    function openOrderModal() { document.getElementById('orderModal').style.display = 'flex'; }
-    function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Анимация увеличения курсора при наведении (только для больших экранов)
-    if (window.innerWidth > 1024) {
-        document.querySelectorAll('a, button, select, input, .contact-btn-card').forEach(el => {
-            el.addEventListener('mouseenter', () => { 
-                cursor.style.transform = 'scale(5)'; 
-                cursor.style.background = 'rgba(139, 38, 53, 0.15)'; 
-                cursor.style.border = '1px solid var(--accent)'; 
-            });
-            el.addEventListener('mouseleave', () => { 
-                cursor.style.transform = 'scale(1)'; 
-                cursor.style.background = 'var(--accent)'; 
-                cursor.style.border = 'none'; 
-            });
-        });
-    }
+<script>const inputs=[...document.querySelectorAll('#inputs input')]
+function calculate(){
+const out=document.getElementById('output')
+if(inputs.some(i=>!i.validity.valid)){out.textContent='Проверьте выделенные значения. Доля должна быть от 0 до 100 %.';return}
+const [n,h,r,p]=inputs.map(i=>i.valueAsNumber)
+const [name,cost]=n<=5?['Базовый цех',4900*12]:n<=25?['Промышленный',24900*2]:['Корпоративный',44900]
+const rub=x=>Math.round(x).toLocaleString('ru-RU')+' ₽'
+const saved=n*h*r*p/100
+out.innerHTML='<h3>'+name+'</h3><p>Потери за год · '+rub(n*h*r)+'</p><p>Можно предотвратить · '+rub(saved)+'</p><p>Подписка · '+rub(cost)+'</p><hr><p>Баланс после подписки</p><strong>'+rub(saved-cost)+'</strong><p>Чтобы покрыть подписку, нужно сократить простой всего участка на '+(Math.ceil(cost/r*100)/100).toLocaleString('ru-RU')+' ч в год.</p>'
+}
+inputs.forEach(i=>i.addEventListener('input',calculate))
+calculate()
 </script>
 </body>
 </html>
+

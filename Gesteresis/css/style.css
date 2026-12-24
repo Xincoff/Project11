@@ -1,0 +1,416 @@
+/* ==========================================================================
+   GESTERESIS — Component Styles (css/style.css)
+   --------------------------------------------------------------------------
+   Здесь ТОЛЬКО то, что не покрывается Tailwind-утилитами:
+     - @keyframes для пульсации alarm-карточки
+     - кастомный скроллбар (в т.ч. для <pre>-лога команд)
+     - стили, зависящие от токенов темы, но требующие селектора (не утилиты)
+
+   Reset, body-фон, шрифты, transitions — в css/tokens.css.
+   Цвета — в css/tokens.css + css/themes/*.css.
+   Классы — в HTML (Tailwind).
+   ========================================================================== */
+
+/* 1. Пульсация карточки при статусе ALARM
+   --------------------------------------------------------------------------
+   Класс .alarm-card-pulse вешается в app.js на <article> при status=ALARM.
+   Пульсируем border-color через box-shadow, чтобы не ломать layout.
+   -------------------------------------------------------------------------- */
+@keyframes alarm-card-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 0 3px var(--color-status-alarm);
+  }
+}
+
+.alarm-card-pulse {
+  animation: alarm-card-pulse var(--anim-alarm-pulse-duration) ease-in-out infinite;
+}
+
+/* Уважаем системную настройку "меньше движения" (дублирует tokens.css на случай,
+   если style.css подключили без tokens.css) */
+@media (prefers-reduced-motion: reduce) {
+  .alarm-card-pulse {
+    animation: none;
+  }
+}
+
+/* 2. Кастомный скроллбар
+   --------------------------------------------------------------------------
+   В светлой и тёмной темах цвета берутся из токенов. Firefox — scrollbar-color.
+   WebKit/Blink — ::-webkit-scrollbar-*.
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-strong);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-muted);
+}
+
+/* 3. <pre> лога команд в модалке настроек
+   --------------------------------------------------------------------------
+   В HTML у лога уже есть Tailwind-классы (bg-bg-canvas, font-mono, ...).
+   Здесь только то, что Tailwind не даёт: перенос строк и tab-size.
+   -------------------------------------------------------------------------- */
+#settings-cmd-log {
+  tab-size: 2;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* 4. Фокус-кольца для клавиатурной навигации
+   --------------------------------------------------------------------------
+   Tailwind `focus:outline-none` убирает outline у инпутов — это ломает
+   доступность. Добавляем собственный focus-visible для кнопок и ссылок.
+   Инпуты уже имеют focus:border-accent.
+   -------------------------------------------------------------------------- */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+/* 5. Запрет выделения текста на интерактивных элементах графика
+   --------------------------------------------------------------------------
+   При drag/hover по canvas не должно выделяться ничего в родительском блоке.
+   -------------------------------------------------------------------------- */
+canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y; /* разрешаем вертикальный скролл на мобильных */
+}
+
+/* 6. Мелкая правка для <input type="number"> — убираем спиннеры
+   --------------------------------------------------------------------------
+   В модалках порог/RPM/длительность вводятся вручную; спиннеры визуально
+   мешают и провоцируют случайные клики. Пользователь вводит с клавиатуры.
+   -------------------------------------------------------------------------- */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* 7. Анимация появления toast-уведомлений
+   --------------------------------------------------------------------------
+   В app.js toast создаётся с opacity=1 и через 3.5с уходит в 0.
+   Здесь — плавное появление (обратный fade-in).
+   -------------------------------------------------------------------------- */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#toast-container > * {
+  animation: toast-in var(--anim-fade-duration) ease-out;
+}
+
+/* ==========================================================================
+   8. Переходы между страницами (SPA transitions)
+   --------------------------------------------------------------------------
+   Router._showView управляет этими классами:
+   - .view-enter       — новая view появляется (fade-in + slide-up)
+   - .view-leave       — старая view исчезает (fade-out + slide-down)
+
+   Длительность должна совпадать с VIEW_TRANSITION_MS в router.js.
+   ========================================================================== */
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes view-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+[data-view].view-enter {
+  animation: view-enter var(--anim-view-ms, 220ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+[data-view].view-leave {
+  animation: view-leave var(--anim-view-ms, 220ms) cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   9. Экран загрузки (глобальный overlay)
+   --------------------------------------------------------------------------
+   Показывается:
+   - при первом init приложения (пока данные грузятся);
+   - при переходах, если рендер > TRANSITION_LOADER_DELAY_MS.
+   ========================================================================== */
+
+#app-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--color-bg-canvas);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+#app-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#app-preloader .preloader-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 1rem;
+  background: transparent;
+  border: 2px solid var(--color-accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px -10px var(--color-accent-primary);
+  animation: preloader-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes preloader-pulse {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 30px -10px var(--color-accent-primary); }
+  50%      { transform: scale(1.04); box-shadow: 0 0 45px -5px  var(--color-accent-primary); }
+}
+
+#app-preloader .preloader-spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border-subtle);
+  border-top-color: var(--color-accent-primary);
+  animation: preloader-spin 0.9s linear infinite;
+}
+
+@keyframes preloader-spin {
+  to { transform: rotate(360deg); }
+}
+
+#app-preloader .preloader-text {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   10. Тонкая полоса загрузки сверху (как в GitHub)
+   --------------------------------------------------------------------------
+   Показывается при долгих переходах, чтобы пользователь видел, что что-то
+   происходит, но не блокировала интерфейс.
+   ========================================================================== */
+
+#app-loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+
+#app-loading-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--color-accent-primary) 40%,
+    var(--color-accent-primary) 60%,
+    transparent 100%);
+  transform: translateX(-100%);
+  animation: loading-bar-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+#app-loading-bar.is-hidden {
+  display: none;
+}
+
+@keyframes loading-bar-slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ==========================================================================
+   prefers-reduced-motion: отключаем анимации
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-view].view-enter,
+  [data-view].view-leave {
+    animation: none;
+  }
+  #app-preloader .preloader-logo {
+    animation: none;
+  }
+  #app-loading-bar::before {
+    animation: none;
+    transform: none;
+    background: var(--color-accent-primary);
+    opacity: 0.6;
+  }
+}
+
+/* ==========================================================================
+   11. Кастомные ползунки (range) для ROI-калькулятора
+   ========================================================================== */
+input[type="range"].g-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--color-border-subtle);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  margin: 8px 0;
+}
+
+/* WebKit (Chrome, Safari, Edge) */
+input[type="range"].g-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  border: 2px solid var(--color-bg-surface);
+  box-shadow: 0 0 8px var(--color-accent-primary);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].g-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Firefox */
+input[type="range"].g-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent-primary);
+  border: 2px solid var(--color-bg-surface);
+  box-shadow: 0 0 8px var(--color-accent-primary);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].g-range::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].g-range::-moz-range-track {
+  height: 6px;
+  background: var(--color-border-subtle);
+  border-radius: 999px;
+}
+
+/* Заполненная часть (WebKit не умеет без JS, но Firefox умеет) */
+input[type="range"].g-range::-moz-range-progress {
+  background-color: var(--color-accent-primary);
+  height: 6px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   12. FAQ Аккордеон (Лендинг)
+   ========================================================================== */
+
+/* Обертка для анимации */
+.g-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out, opacity 0.3s ease-out;
+  opacity: 0;
+}
+
+/* Внутренний контейнер (обязательно нужен для работы grid-трюка) */
+.g-faq-answer > div {
+  overflow: hidden;
+}
+
+/* Состояние "открыто" */
+.g-faq-item.is-open .g-faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Вращение стрелочки */
+.g-faq-chevron {
+  transition: transform 0.3s ease;
+}
+
+.g-faq-item.is-open .g-faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Ховер на заголовок */
+.g-faq-toggle:hover span {
+  color: var(--color-accent-primary);
+}
+
+/* ==========================================================================
+   13. Отступы для якорной прокрутки (Лендинг)
+   ========================================================================== */
+#landing-about,
+#landing-pricing,
+#landing-roi,
+#landing-compare,
+#landing-faq {
+  scroll-margin-top: 80px;
+}

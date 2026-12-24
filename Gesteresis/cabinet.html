@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мониторинг оборудования | Gesteresis P—11</title>
+
+  <!-- Tailwind CSS (пока CDN; на Шаге 11 заменим на сборку) -->
+  <link rel="stylesheet" href="css/utilities.css">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  
+  
+  
+
+  <!--
+    Tailwind config — теперь работает через CSS-переменные.
+    Все цвета определены в css/tokens.css и css/themes/*.css.
+    В HTML мы используем семантические классы: bg-bg-surface, text-text-primary и т.д.
+  -->
+  
+
+  <!-- Дизайн-токены и темы (подключаются ДО style.css) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/themes/dark.css" />
+  <link rel="stylesheet" href="css/themes/light.css" />
+  <link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/bureau.css"><link rel="stylesheet" href="fonts/type.css"></head>
+
+<body class="waiting min-h-screen flex flex-col font-sans antialiased selection:bg-accent/30 selection:text-accent">
+
+  <!-- ==================== APP PRELOADER ==================== -->
+  <!-- Виден с первого кадра; скрывается через Router.hidePreloader() -->
+  <div id="app-preloader" class="is-visible">
+    <div class="preloader-logo">
+        <img src="assets/gesteresis.jpg" alt="Gesteresis" class="w-10 h-10 rounded-xl object-cover" />
+    </div>
+    <div class="preloader-spinner"></div>
+    <div class="preloader-text">Загрузка Gesteresis…</div>
+  </div>
+
+  <!-- ==================== TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-bg-canvas/90 backdrop-blur-md border-b border-border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
+
+        <!-- Логотип и название -->
+        <a href="#/dashboard" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-accent/15 border border-accent/40 flex items-center justify-center shadow-inner group-hover:border-accent transition overflow-hidden">
+            <img
+              src="assets/gesteresis.jpg"
+              alt="Gesteresis"
+              class="w-full h-full object-cover"
+              loading="eager"
+            />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-lg tracking-wider text-text-primary">GESTERESIS</span>
+              <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded bg-accent/10 text-accent border border-accent/30">P—11</span>
+            </div>
+            <p class="text-xs text-text-secondary">Диагностика оборудования</p>
+          </div>
+        </a>
+
+        <!-- Навигация лендинга (видна только на #/) -->
+        
+
+        <!-- Блок подписки (заполняется из _renderSubscriptionHeader) -->
+        <div id="header-subscription-block" class="flex flex-wrap items-center gap-3 bg-bg-surface border border-border-subtle rounded-xl px-3.5 py-2">
+          <div class="flex items-center gap-2">
+            <span id="sub-status-dot" class="w-2.5 h-2.5 rounded-full bg-status-ok"></span>
+            <div class="text-xs">
+              <span class="text-text-secondary block sm:inline">Подписка активна до: </span>
+              <span id="sub-expiry-date" class="font-mono font-semibold text-text-primary">Загрузка...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Блок управления потоком + переключатель темы + авторизация -->
+        <div class="flex items-center gap-2.5">
+          <!-- Переключатель темы (обработчик в js/theme.js) -->
+          <button
+            id="btn-toggle-theme"
+            type="button"
+            title="Переключить тему"
+            class="flex items-center justify-center w-9 h-9 rounded-xl bg-bg-surface hover:bg-bg-elevated border border-border-subtle text-text-secondary transition cursor-pointer"
+          >
+            <svg id="theme-icon-dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+            </svg>
+            <svg id="theme-icon-light" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <div id="header-stream-block">
+            <button
+              id="btn-toggle-stream"
+              type="button"
+              title="Управление потоком телеметрии"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono bg-bg-surface hover:bg-bg-elevated border border-border-subtle text-text-secondary transition cursor-pointer"
+            >
+              <span id="stream-indicator" class="w-2 h-2 rounded-full bg-status-ok animate-ping"></span>
+              <span id="stream-label">Пауза</span>
+            </button>
+          </div>
+
+          <!-- Контейнер авторизации: пустой! Всё рендерит _renderAuthHeader() -->
+          <div id="auth-controls" class="flex items-center gap-2"></div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TOAST / NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== MAIN CONTENT (SPA VIEWPORT) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- VIEW 0: СТАРТОВАЯ СТРАНИЦА (ЛЕНДИНГ) -->
+    <section id="view-landing" data-view="landing" class="space-y-8">
+      <!-- Рендерится через Landing.render(app) -->
+    </section>
+
+    <!-- VIEW 1: ОСНОВНОЙ ДАШБОРД ЧИПОВ -->
+    <section id="view-dashboard" data-view="dashboard" class="hidden space-y-6">
+
+      <!-- Панель сводных KPI -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-bg-surface border border-border-subtle rounded-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-text-secondary uppercase tracking-wider">Всего узлов</span>
+            
+          </div>
+          <div id="kpi-total" class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-text-primary">0</div>
+          <p class="mt-1 text-xs text-text-muted">В этой группе</p>
+        </div>
+
+        <div class="bg-bg-surface border border-border-subtle rounded-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-text-secondary uppercase tracking-wider">В норме</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-status-ok"></span>
+          </div>
+          <div id="kpi-ok" class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-status-ok">0</div>
+          <p class="mt-1 text-xs text-text-muted">В пределах порога</p>
+        </div>
+
+        <div class="bg-bg-surface border border-border-subtle rounded-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-text-secondary uppercase tracking-wider">Тревога</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-status-alarm"></span>
+          </div>
+          <div id="kpi-alarm" class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-status-alarm">0</div>
+          <p class="mt-1 text-xs text-text-muted">Выше порога</p>
+        </div>
+
+        <div class="bg-bg-surface border border-border-subtle rounded-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-text-secondary uppercase tracking-wider">Проверка</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-status-warn"></span>
+          </div>
+          <div id="kpi-warn" class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-status-warn">0</div>
+          <p class="mt-1 text-xs text-text-muted">Калибровка или сбой</p>
+        </div>
+      </div>
+
+      <!-- Заголовок списка чипов + кнопка добавления -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-text-primary">Мониторинг станков</h1>
+          <p class="text-xs sm:text-sm text-text-secondary">Индекс Dₘ показывает отклонение от эталона. Откройте узел, чтобы посмотреть историю и настройки.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="backend-mode-badge" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-bg-surface border border-border-subtle text-text-secondary">
+            Источник данных
+          </span>
+          <button
+            type="button"
+            data-modal-trigger="modal-add-chip"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-bg-surface hover:bg-bg-elevated text-accent border border-accent/30 transition cursor-pointer"
+          >
+            + Добавить узел
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка карточек чипов -->
+      <div id="devices-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <!-- Карточки рендерятся через JS -->
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: СТРАНИЦА ДЕТАЛЬНОЙ ИНФОРМАЦИИ О ЧИПЕ -->
+    <section id="view-device-detail" data-view="device-detail" class="hidden space-y-6">
+      <!-- Рендерится динамически при переходе на #/device/{id} -->
+    </section>
+
+    <!-- VIEW 3: ЮРИДИЧЕСКИЕ СТРАНИЦЫ (privacy, terms, pd, cookies, security, contacts) -->
+    <section id="view-legal" data-view="legal" class="hidden space-y-6">
+      <!-- Рендерится через Legal.render(pageKey) -->
+    </section>
+
+    <!-- VIEW 4: ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
+    <section id="view-profile" data-view="profile" class="hidden space-y-6">
+      <!-- Рендерится через Profile.render(app) -->
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-border-subtle bg-bg-canvas/70 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+
+      <!-- Верхний ряд: Навигация слева, Юридические ссылки справа -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-secondary">
+        
+        <!-- Навигация (Главная, Дашборд, Профиль) -->
+        <nav class="flex items-center gap-5" aria-label="Навигация">
+          <a href="index.html" class="hover:text-accent transition">О платформе</a>
+          <a href="#/dashboard" class="hover:text-accent transition">Мониторинг</a>
+          <a href="#/profile" class="hover:text-accent transition">Профиль</a>
+        </nav>
+
+        <!-- Юридические ссылки -->
+        <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Юридическая информация">
+          <a href="#/legal/privacy" class="hover:text-accent transition">Политика конфиденциальности</a>
+          <a href="#/legal/terms" class="hover:text-accent transition">Пользовательское соглашение</a>
+          <a href="#/legal/pd" class="hover:text-accent transition">Обработка персональных данных</a>
+          <a href="#/legal/cookies" class="hover:text-accent transition">Файлы cookie</a>
+          <a href="#/legal/security" class="hover:text-accent transition">Безопасность и SLA</a>
+          <a href="#/legal/contacts" class="hover:text-accent transition">Контакты</a>
+        </nav>
+
+      </div>
+
+      
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-text-muted">
+        <div>© <span id="footer-year">2025</span> Gesteresis. Все права защищены.</div>
+        <div class="text-center sm:text-right">
+          <a href="index.html#pilot">Связаться с бюро P—11 ↗</a></div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: НАСТРОЙКИ ЧИПА ==================== -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-bg-canvas/80 backdrop-blur-sm p-4">
+    <div class="bg-bg-surface border border-border-strong rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-bg-canvas/50">
+        <div>
+          <h3 class="text-base font-bold text-text-primary flex items-center gap-2">
+            <span>Настройки и команды устройства</span>
+            <span id="settings-device-id-badge" class="px-2 py-0.5 text-xs font-mono rounded bg-accent/15 text-accent border border-accent/30">unit_001</span>
+          </h3>
+          <p class="text-xs text-text-secondary font-mono mt-0.5">Топик команд: p11/gesteresis/<span id="settings-topic-id">unit_001</span>/cmd</p>
+        </div>
+        <button type="button" data-close-modal="modal-settings" class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Переименование узла -->
+        <form id="form-device-meta" class="space-y-3 bg-bg-canvas/60 p-4 rounded-xl border border-border-subtle">
+          <div class="text-xs font-semibold uppercase tracking-wider text-text-secondary">Метаданные узла (БД сервера)</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="input-device-name" type="text" required placeholder="Название агрегата" class="flex-1 px-3 py-2 rounded-lg bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+            <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-bg-elevated hover:bg-bg-surface text-text-primary border border-border-strong transition cursor-pointer">
+              Сохранить имя
+            </button>
+          </div>
+        </form>
+
+        <!-- Команды SET_THRESHOLD и SET_RPM -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form id="form-cmd-threshold" class="bg-bg-canvas/60 p-4 rounded-xl border border-border-subtle space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="input-cmd-threshold" class="text-xs font-semibold text-text-primary">Порог D_m (threshold)</label>
+              <span class="text-[11px] font-mono text-accent">SET_THRESHOLD</span>
+            </div>
+            <input id="input-cmd-threshold" type="number" step="0.1" min="0.5" max="50" required class="w-full px-3 py-2 rounded-lg bg-bg-canvas border border-border-strong font-mono text-sm text-text-primary focus:outline-none focus:border-accent" />
+            <button type="submit" class="w-full py-2 rounded-lg text-xs font-semibold bg-accent text-bg-canvas hover:opacity-90 transition cursor-pointer">
+              Применить порог (NVS)
+            </button>
+          </form>
+
+          <form id="form-cmd-rpm" class="bg-bg-canvas/60 p-4 rounded-xl border border-border-subtle space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="input-cmd-rpm" class="text-xs font-semibold text-text-primary">Номинал RPM</label>
+              <span class="text-[11px] font-mono text-accent">SET_RPM</span>
+            </div>
+            <input id="input-cmd-rpm" type="number" step="10" min="0" max="30000" required class="w-full px-3 py-2 rounded-lg bg-bg-canvas border border-border-strong font-mono text-sm text-text-primary focus:outline-none focus:border-accent" />
+            <button type="submit" class="w-full py-2 rounded-lg text-xs font-semibold bg-accent text-bg-canvas hover:opacity-90 transition cursor-pointer">
+              Обновить RPM (бины 9,10)
+            </button>
+          </form>
+        </div>
+
+        <!-- Калибровка CALIBRATE -->
+        <form id="form-cmd-calibrate" class="bg-bg-canvas/60 p-4 rounded-xl border border-border-subtle space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-text-primary">Автономная калибровка модели (A1 MCU-first)</div>
+              <p class="text-[11px] text-text-secondary">Сбор нормальных окон, расчёт µ, S⁻¹, threshold и запись CalibrationBlob</p>
+            </div>
+            <span class="text-[11px] font-mono text-status-warn">CALIBRATE</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="flex items-center gap-2 flex-1">
+              <label for="input-calib-duration" class="text-xs text-text-secondary whitespace-nowrap">Длительность (сек):</label>
+              <input id="input-calib-duration" type="number" min="5" max="300" value="30" required class="w-full px-3 py-2 rounded-lg bg-bg-canvas border border-border-strong font-mono text-sm text-text-primary focus:outline-none focus:border-status-warn" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-status-warn text-bg-canvas hover:opacity-90 transition cursor-pointer">
+              Запустить калибровку
+            </button>
+          </div>
+        </form>
+
+        <!-- Системные команды CLEAR_FAULT / RESET -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="btn-cmd-clear-fault" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-status-ok/15 hover:bg-status-ok/25 text-status-ok border border-status-ok/30 transition cursor-pointer">
+            CLEAR_FAULT (Сброс latch)
+          </button>
+          <button id="btn-cmd-reset" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-status-alarm/15 hover:bg-status-alarm/25 text-status-alarm border border-status-alarm/30 transition cursor-pointer">
+            RESET (Перезагрузка ESP32)
+          </button>
+        </div>
+
+        <!-- Лог ответов устройства -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono text-text-secondary">
+            <span>ЛОГ ОТВЕТОВ УСТРОЙСТВА (model_ack / status)</span>
+            <button id="btn-clear-cmd-log" type="button" class="text-text-muted hover:text-text-primary cursor-pointer">Очистить</button>
+          </div>
+          <pre id="settings-cmd-log" class="p-3 rounded-xl bg-bg-canvas border border-border-subtle font-mono text-[11px] text-status-ok max-h-32 overflow-y-auto whitespace-pre-wrap">Ожидание команд...</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ОПЛАТА ПОДПИСКИ ==================== -->
+  <div id="modal-subscription" class="fixed inset-0 z-50 hidden items-center justify-center bg-bg-canvas/80 backdrop-blur-sm p-4">
+    <div class="bg-bg-surface border border-border-strong rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-bg-canvas/50">
+        <div>
+          <h3 class="text-base font-bold text-text-primary">Управление подпиской Gesteresis Cloud</h3>
+          <p class="text-xs text-text-secondary">Продление доступа к MQTT-брокеру, телеметрии и Server-Refinement (A2)</p>
+        </div>
+        <button type="button" data-close-modal="modal-subscription" class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="p-3.5 rounded-xl bg-bg-canvas border border-border-subtle flex items-center justify-between">
+          <span class="text-xs text-text-secondary">Текущая дата окончания:</span>
+          <span id="modal-sub-current-date" class="font-mono text-sm font-bold text-status-warn">—</span>
+        </div>
+
+        <div class="space-y-2.5" id="subscription-plans-list">
+          <label class="flex items-center justify-between p-3.5 rounded-xl border border-border-strong bg-bg-canvas/50 hover:border-accent/60 cursor-pointer transition">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="sub_plan" value="plan_1m" checked class="accent-accent w-4 h-4" />
+              <div>
+                <div class="text-sm font-semibold text-text-primary">Базовый цех — 1 месяц (+30 дней)</div>
+                <div class="text-xs text-text-secondary">До 5 чипов ESP32-S3, телеметрия и хранение логов</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-accent text-sm">4 900 ₽</span>
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 rounded-xl border border-border-strong bg-bg-canvas/50 hover:border-accent/60 cursor-pointer transition">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="sub_plan" value="plan_6m" class="accent-accent w-4 h-4" />
+              <div>
+                <div class="text-sm font-semibold text-text-primary">Промышленный — 6 месяцев (+180 дней)</div>
+                <div class="text-xs text-text-secondary">До 25 чипов, Server-refinement моделей (NumPy), режим аудита C</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-accent text-sm">24 900 ₽</span>
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 rounded-xl border border-border-strong bg-bg-canvas/50 hover:border-accent/60 cursor-pointer transition">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="sub_plan" value="plan_12m" class="accent-accent w-4 h-4" />
+              <div>
+                <div class="text-sm font-semibold text-text-primary">Корпоративный — 12 месяцев (+365 дней)</div>
+                <div class="text-xs text-text-secondary">Безлимит узлов, OTA-раздача прошивок, приоритетная поддержка</div>
+              </div>
+            </div>
+            <span class="font-mono font-bold text-accent text-sm">44 900 ₽</span>
+          </label>
+        </div>
+
+        <button id="btn-confirm-payment" type="button" class="w-full py-3 rounded-xl text-sm font-bold bg-accent text-bg-canvas hover:opacity-90 shadow-lg transition cursor-pointer">
+          Продлить подписку
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: АВТОРИЗАЦИЯ (ВХОД) ==================== -->
+  <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-bg-canvas/80 backdrop-blur-sm p-4">
+    <div class="bg-bg-surface border border-border-strong rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-bg-canvas/50">
+        <h3 class="text-base font-bold text-text-primary">Вход в Gesteresis</h3>
+        <button type="button" data-close-modal="modal-login" class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-login" class="p-5 space-y-4">
+        <div>
+          <label for="login-email" class="block text-xs font-medium text-text-primary mb-1">Рабочий Email</label>
+          <input id="login-email" type="email" required placeholder="engineer@company.ru" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-medium text-text-primary mb-1">Пароль</label>
+          <input id="login-password" type="password" required placeholder="Введите пароль" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div id="login-error" class="hidden text-xs text-status-alarm bg-status-alarm/10 border border-status-alarm/30 p-2.5 rounded-lg"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-accent text-bg-canvas hover:opacity-90 transition cursor-pointer">
+          Войти в панель управления
+        </button>
+        <p class="text-center text-xs text-text-secondary">
+          Нет аккаунта?
+          <button type="button" data-modal-trigger="modal-register" data-close-modal="modal-login" class="text-accent hover:underline cursor-pointer">Зарегистрироваться</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: РЕГИСТРАЦИЯ ==================== -->
+  <div id="modal-register" class="fixed inset-0 z-50 hidden items-center justify-center bg-bg-canvas/80 backdrop-blur-sm p-4">
+    <div class="bg-bg-surface border border-border-strong rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-bg-canvas/50">
+        <h3 class="text-base font-bold text-text-primary">Регистрация в Gesteresis</h3>
+        <button type="button" data-close-modal="modal-register" class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-register" class="p-5 space-y-4">
+        <div>
+          <label for="reg-company" class="block text-xs font-medium text-text-primary mb-1">Предприятие / Цех</label>
+          <input id="reg-company" type="text" required placeholder="ООО «ПромСтанкоСервис»" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="reg-email" class="block text-xs font-medium text-text-primary mb-1">Email инженера / администратора</label>
+          <input id="reg-email" type="email" required placeholder="admin@plant.ru" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="reg-password" class="block text-xs font-medium text-text-primary mb-1">Пароль (минимум 6 символов)</label>
+          <input id="reg-password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div id="register-error" class="hidden text-xs text-status-alarm bg-status-alarm/10 border border-status-alarm/30 p-2.5 rounded-lg"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-accent text-bg-canvas hover:opacity-90 transition cursor-pointer">
+          Создать аккаунт
+        </button>
+        <p class="text-center text-xs text-text-secondary">
+          Уже зарегистрированы?
+          <button type="button" data-modal-trigger="modal-login" data-close-modal="modal-register" class="text-accent hover:underline cursor-pointer">Войти</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ДОБАВИТЬ НОВЫЙ ЧИП ==================== -->
+  <div id="modal-add-chip" class="fixed inset-0 z-50 hidden items-center justify-center bg-bg-canvas/80 backdrop-blur-sm p-4">
+    <div class="bg-bg-surface border border-border-strong rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border-subtle bg-bg-canvas/50">
+        <h3 class="text-base font-bold text-text-primary">Регистрация нового узла ESP32-S3</h3>
+        <button type="button" data-close-modal="modal-add-chip" class="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-elevated transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-add-chip" class="p-5 space-y-4">
+        <div>
+          <label for="new-chip-id" class="block text-xs font-medium text-text-primary mb-1">ID устройства (MQTT топик)</label>
+          <input id="new-chip-id" type="text" required pattern="[a-zA-Z0-9_-]+" placeholder="unit_006" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong font-mono text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="new-chip-name" class="block text-xs font-medium text-text-primary mb-1">Название станка / узла</label>
+          <input id="new-chip-name" type="text" required placeholder="Шлифовальный станок #3" class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong text-sm text-text-primary focus:outline-none focus:border-accent" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="new-chip-rpm" class="block text-xs font-medium text-text-primary mb-1">Номинал RPM</label>
+            <input id="new-chip-rpm" type="number" value="1500" min="0" max="30000" required class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong font-mono text-sm text-text-primary focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="new-chip-threshold" class="block text-xs font-medium text-text-primary mb-1">Порог D_m</label>
+            <input id="new-chip-threshold" type="number" step="0.1" value="3.5" min="0.5" max="50" required class="w-full px-3.5 py-2.5 rounded-xl bg-bg-canvas border border-border-strong font-mono text-sm text-text-primary focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-accent text-bg-canvas hover:opacity-90 transition cursor-pointer">
+          Подключить устройство
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPTS ==================== -->
+  <script src="js/config.js"></script><script>
+const strip=document.createElement('div')
+strip.className='mode'
+strip.innerHTML='<a href="index.html">← Gesteresis</a>'+(APP_CONFIG.USE_MOCK_DATA?' · Тестовый режим · Вводите только вымышленные данные. Платежи отключены.':' · Платформа P—11')
+document.body.prepend(strip)
+for(const form of document.querySelectorAll('#form-login,#form-register')){
+const note=document.createElement('p')
+note.className='auth-note'
+note.textContent=APP_CONFIG.USE_MOCK_DATA?'Тестовый режим. Используйте вымышленные данные.':'Gesteresis · P—11'
+form.prepend(note)
+const back=document.createElement('a')
+back.href='index.html'
+back.className='auth-note'
+back.textContent='← Вернуться к Gesteresis'
+form.append(back)
+}
+if(!location.hash)location.hash='/dashboard'
+</script>
+  <script src="js/utils/html.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/components/toast.js"></script>
+  <script src="js/components/kpi-bar.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/components/device-card.js"></script>
+  <script src="js/components/precision.js"></script><script src="js/components/device-detail.js"></script>
+  <script src="js/components/legal.js"></script>
+  <script src="js/components/profile.js"></script>
+  <script src="js/components/landing.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

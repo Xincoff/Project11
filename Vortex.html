@@ -243,6 +243,7 @@
             .modal-close-btn { top: 20px; right: 20px; }
         }
     </style>
+<link rel="stylesheet" href="buttons.css">
 </head>
 <body>
 
@@ -256,7 +257,7 @@
     <nav>
         <a href="index.html#about">О бюро</a>
         <a href="index.html#services">Услуги</a>
-        <a href="index.html#method">Протокол</a>
+        <a href="index.html#method">Этапы</a>
     </nav>
     <div class="header-actions">
         <a href="projects.html" class="btn-header">Портфолио</a>
@@ -265,69 +266,69 @@
 </header>
 
 <main>
-    <!-- HERO SECTION -->
+    
     <section class="p-hero">
         <div class="hero-text">
             <span class="p-label">INDUSTRIAL MONITORING // UNIT 005</span>
             <h1 class="p-title">Vortex</h1>
-            <p class="p-sub">Система прецизионного технологического контроля и аппаратной тактируемой диагностики промышленного оборудования.</p>
+            <p class="p-sub">Vortex измеряет частоту вращения крыльчатки и передаёт показания на промышленный контроллер через токовую петлю 4–20 мА.</p>
         </div>
         <div class="hero-visual">
             <img src="vortex.jpg" alt="Мониторинг крыльчатки Vortex">
         </div>
     </section>
 
-    <!-- SPECS -->
+    
     <section class="specs-grid">
         <div class="spec-item">
-            <span class="spec-label">Input Protocol</span>
-            <div class="spec-value">Hardware Asynchronous Counter</div>
+            <span class="spec-label">Вход</span>
+            <div class="spec-value">Импульсный сигнал</div>
         </div>
         <div class="spec-item">
-            <span class="spec-label">Analog Output</span>
-            <div class="spec-value">4–20 mA Current Loop (Industrial)</div>
+            <span class="spec-label">Выход</span>
+            <div class="spec-value">Токовая петля 4–20 мА</div>
         </div>
         <div class="spec-item">
-            <span class="spec-label">Resolution</span>
-            <div class="spec-value">16-Bit Timer Precision</div>
+            <span class="spec-label">Счётчик</span>
+            <div class="spec-value">Аппаратный, 16 бит</div>
         </div>
         <div class="spec-item">
-            <span class="spec-label">Safety</span>
-            <div class="spec-value">Emergency Relay Lockdown</div>
+            <span class="spec-label">Сигнализация</span>
+            <div class="spec-value">Релейный выход</div>
         </div>
     </section>
 
-    <!-- DESCRIPTION BLOCK 1 -->
+    
     <section class="content-row">
         <div class="text-block">
-            <h2 class="section-h">Стабильность в агрессивных средах.</h2>
-            <p class="section-p">Мы разработали прецизионную систему контроля частоты вращения крыльчатки для кислородных станций высокого давления. В жестких условиях сжижения и транспортировки газов точность данных напрямую определяет безопасность всего промышленного комплекса.</p>
-            <p class="section-p">Решение базируется на стабильном <b>низкоуровневом тактировании</b>: использование встроенного 16-битного аппаратного таймера в режиме внешнего асинхронного счетчика позволяет надежно фиксировать высокочастотные импульсы без нагрузки на основное вычислительное ядро процессора.</p>
+            <h2 class="section-h">Контроль вращения турбины</h2>
+            <p class="section-p">Комплекс разработан для кислородных станций высокого давления. Он позволяет передавать показания датчика частоты вращения на существующий контроллер установки.</p>
+            <p class="section-p">Измерение основано на <b>аппаратном подсчёте импульсов</b>. Усилитель обрабатывает сигнал датчика, а 16-битный таймер регистрирует импульсы независимо от основной программы.</p>
         </div>
         <div class="visual-block">
             <img src="vortex.jpg" alt="Схема логики работы Vortex">
         </div>
     </section>
 
-    <!-- DESCRIPTION BLOCK 2 (TECHNICAL REFINEMENT) -->
+    
     <section class="content-row reverse">
         <div class="visual-block">
             <img src="vortex.jpg" alt="Низкоуровневый анализ сигналов платы">
         </div>
         <div class="text-block">
-            <h2 class="section-h">Атомарная целостность данных.</h2>
-            <p class="section-p">Для предотвращения критических ошибок состояния гонки (race condition) при чтении многобайтовых регистров в режиме реального времени нами внедрен надежный протокол <b>атомарного доступа</b> с временным блокированием прерываний на уровне ядра.</p>
-            <p class="section-p">Модуль Vortex преобразует цифровую частоту в стабильный аналоговый сигнал промышленного стандарта <b>4–20 мА</b>, обеспечивая бесшовную интеграцию устройства с большинством стандартных ПЛК по всему миру.</p>
+            <h2 class="section-h">Подключение к автоматике</h2>
+            <p class="section-p">Для согласованного чтения показаний используем механизм <b>атомарного доступа</b> . Он исключает изменение отдельных байтов счётчика во время чтения.</p>
+            <p class="section-p">Для каждой установки согласуем соответствие между оборотами и выходным током <b>4–20 мА</b>, а также порог срабатывания реле.</p>
             
         </div>
     </section>
 
-    <!-- B2B CALL TO ACTION / PILOT ENTRY -->
+    
     <section class="cta-section">
         <div class="cta-container">
             <span class="p-label">B2B Integration</span>
             <h2 class="section-h" style="font-style: normal; text-transform: uppercase; letter-spacing: -1px;">Интеграция Vortex</h2>
-            <p class="section-p" style="margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Мы предлагаем проектирование и адаптацию аппаратных модулей Vortex под параметры и интерфейсы вашего оборудования для автоматизации контроля.</p>
+            <p class="section-p" style="margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Укажите тип датчика, число импульсов за оборот, диапазон оборотов и модель контроллера. Приложите требования к точности, условиям монтажа и допускам на объекте.</p>
             <a href="javascript:void(0)" onclick="openOrderModal()" class="btn-luxury">Обсудить спецификацию</a>
         </div>
     </section>
@@ -347,7 +348,7 @@
     </div>
 </footer>
 
-<!-- ORDER MODAL (RE-DESIGNED FOR CHANNELS OF COMMUNICATION) -->
+
 <div id="orderModal" class="modal-overlay">
     <div class="modal-content">
         <button onclick="closeOrderModal()" class="modal-close-btn">[ ЗАКРЫТЬ ]</button>
@@ -358,26 +359,14 @@
         </div>
 
         <div class="contact-grid">
-            <!-- Telegram -->
-            <a href="https://t.me/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">✈</div>
-                <div class="contact-name">Telegram</div>
-            </a>
-            <!-- WhatsApp -->
-            <a href="https://wa.me/79991234567" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">💬</div>
-                <div class="contact-name">WhatsApp</div>
-            </a>
-            <!-- VK -->
-            <a href="https://vk.com/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">👥</div>
-                <div class="contact-name">ВКонтакте</div>
-            </a>
-            <!-- Email -->
-            <a href="mailto:info@p11.bureau" class="contact-btn-card">
-                <div class="contact-icon">✉</div>
-                <div class="contact-name">Email</div>
-            </a>
+            
+            <a href="https://t.me/p11lab" target="_blank" rel="noopener" class="contact-btn-card">Написать в Telegram ↗</a>
+            
+            
+            
+            <a href="https://vk.com/p11lab" target="_blank" rel="noopener" class="contact-btn-card">ВКонтакте ↗</a>
+            
+            
         </div>
         
         <div style="margin-top: 30px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">

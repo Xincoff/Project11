@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>P—11 | ГОТОВЫЕ ИЗДЕЛИЯ И АКТИВЫ</title>
+    <title>P—11 | ПРОДУКТЫ БЮРО</title>
     
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,7 +248,11 @@
             .contact-btn-card { padding: 18px 15px; }
             .modal-close-btn { top: 20px; right: 20px; }
         }
+    @media (min-width: 1025px) { .showcase-grid.industrial-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+        @media (min-width: 1025px) and (max-width: 1199px) { .industrial-grid { gap: 20px; } .industrial-grid .showcase-card { padding: 20px; } }
+        
     </style>
+<link rel="stylesheet" href="buttons.css">
 </head>
 <body>
 
@@ -262,7 +266,7 @@
     <nav>
         <a href="index.html#about">О бюро</a>
         <a href="index.html#services">Услуги</a>
-        <a href="index.html#method">Протокол</a>
+        <a href="index.html#method">Этапы</a>
     </nav>
     <div class="header-actions">
         <a href="index.html" class="btn-header">Бюро</a>
@@ -271,35 +275,17 @@
 </header>
 
 <div class="wrapper">
-    <!-- HERO SECTION -->
+    
     <section class="catalog-hero reveal">
-        <span class="tagline">R&D Assets // Portfolio</span>
-        <h1 class="catalog-title">Инженерные активы</h1>
-        <p class="catalog-sub">Каталог готовых приборов, автоматизированных платформ и промышленных систем, спроектированных конструкторами бюро P—11.</p>
+        <span class="tagline">P—11 // Portfolio</span>
+        <h1 class="catalog-title">Продукты бюро</h1>
+        <p class="catalog-sub">Разработки для промышленности, лабораторий и дома. Выберите проект, чтобы изучить характеристики и обсудить применение.</p>
     </section>
 
-    <!-- SHOWCASE VITRINE GRID (4 PRODUCTS) -->
-    <section class="showcase-section reveal">
-        <div class="showcase-grid">
-            
-            <!-- 1. Inspiratus (Obj. 010) -->
-            <article class="showcase-card">
-                <div>
-                    <div class="showcase-media">
-                        <img src="INSP5.jpg" alt="Световой артефакт Inspiratus">
-                    </div>
-                    <div class="showcase-meta">
-                        <span class="showcase-id">Obj.010</span>
-                        <span class="showcase-div">Neural Art & Embedded</span>
-                    </div>
-                    <h3 class="showcase-title">Inspiratus</h3>
-                    <p class="showcase-desc">Уникальный интерьерный световой прибор. 10-битный органический алгоритм пульсации света сквозь натуральный кристалл бразильского аметиста. Поставляется в тактильном механическом кейсе с пружинным лифтом.</p>
-                </div>
-                <a href="crystallamp.html" class="btn-showcase">Досье проекта</a>
-            </article>
-
-            <!-- 2. Gesteresis (Obj. 002) -->
-            <article class="showcase-card">
+    
+    <section class="showcase-section">
+        <h2 class="group-title">Промышленность и лаборатории</h2>
+<div class="showcase-grid industrial-grid"><article class="showcase-card reveal">
                 <div>
                     <div class="showcase-media">
                         <img src="gesteresis.jpg" alt="Система Gesteresis">
@@ -309,13 +295,11 @@
                         <span class="showcase-div">Industrial Solutions</span>
                     </div>
                     <h3 class="showcase-title">Gesteresis</h3>
-                    <p class="showcase-desc">Система предиктивного мониторинга металлорежущего оборудования. Навесной монтаж, комплексный анализ акустики и вибраций в одном комплексе.</p>
+                    <p class="showcase-desc">Беспроводные датчики регистрируют вибрации и звук при обработке металла. Инженер может сопоставить сигнал с обычным режимом работы станка и проверить причину отклонения.</p>
                 </div>
-                <a href="https://sintis-noname.github.io/Gesteresis/" class="btn-showcase">Досье проекта</a>
+                <a href="Gesteresis/index.html" class="btn-showcase">Досье проекта</a>
             </article>
-
-            <!-- 3. Vortex (Obj. 005) -->
-            <article class="showcase-card">
+<article class="showcase-card reveal">
                 <div>
                     <div class="showcase-media">
                         <img src="vortex.jpg" alt="Система Vortex">
@@ -325,13 +309,39 @@
                         <span class="showcase-div">Industrial Solutions</span>
                     </div>
                     <h3 class="showcase-title">Vortex</h3>
-                    <p class="showcase-desc">Аппаратно-программный комплекс контроля частоты вращения турбин в агрессивных средах высокого давления. Оснащен аналоговым усилителем сигнала собственной разработки и алгоритмами низкоуровневого временного анализа. Необходимое решение для ретрофиттинга и цифровизации аналогового промышленного оборудования.</p>
+                    <p class="showcase-desc">Vortex измеряет частоту вращения крыльчатки и передаёт показания на промышленный контроллер через токовую петлю 4–20 мА.</p>
                 </div>
                 <a href="Vortex.html" class="btn-showcase">Досье проекта</a>
             </article>
-
-            <!-- 4. Zack (Obj. 009) -->
-            <article class="showcase-card">
+<article class="showcase-card reveal">
+                <div>
+                    <div class="showcase-media">
+                        <img src="EcoSense.png" alt="Адаптер EcoSense">
+                    </div>
+                    <div class="showcase-meta">
+                        <span class="showcase-id">EcoSense</span>
+                        <span class="showcase-div">Industrial Solutions</span>
+                    </div>
+                    <h3 class="showcase-title">EcoSense</h3>
+                    <p class="showcase-desc">Адаптер для учебных лабораторий и мастерских отслеживает потребление тока и признаки работы прибора. Если активность прекращается, модуль может отключить питание после заданной паузы.</p>
+                </div>
+                <a href="ecosense.html" class="btn-showcase">Досье проекта</a>
+            </article></div><h2 class="group-title">Свет и робототехника</h2>
+<div class="showcase-grid"><article class="showcase-card reveal">
+                <div>
+                    <div class="showcase-media">
+                        <img src="INSP5.jpg" alt="Световой артефакт Inspiratus">
+                    </div>
+                    <div class="showcase-meta">
+                        <span class="showcase-id">Obj.010</span>
+                        <span class="showcase-div">Neural Art & Embedded</span>
+                    </div>
+                    <h3 class="showcase-title">Inspiratus</h3>
+                    <p class="showcase-desc">Свет проходит сквозь аметист или опалит и плавно меняет яркость. Режимы свечения можно выбрать в браузере телефона через локальную сеть Wi-Fi.</p>
+                </div>
+                <a href="crystallamp.html" class="btn-showcase">Досье проекта</a>
+            </article>
+<article class="showcase-card reveal">
                 <div>
                     <div class="showcase-media">
                         <img src="zacksystem.jpg" alt="Робот Zack">
@@ -341,20 +351,26 @@
                         <span class="showcase-div">Robotics & Neural</span>
                     </div>
                     <h3 class="showcase-title">Zack</h3>
-                    <p class="showcase-desc">Воплощенный робот-собеседник с элементами кинетического искусства. Интеграция локальных нейросетевых моделей распознавания речи и кастомного многоосевого привода мимики корпуса.</p>
+                    <p class="showcase-desc">Прототип настольного робота. Настольный робот реагирует на голос и изменения в поле зрения камеры. Движения трёх секций корпуса дополняют речь и показывают, куда направлено внимание робота.</p>
                 </div>
-                <a href="ecosense.html" class="btn-showcase">Досье проекта</a>
-            </article>
+                <a href="zack.html" class="btn-showcase">Досье проекта</a>
+            </article></div></section>
 
-        </div>
-    </section>
-
-    <!-- CALL TO ACTION -->
+    
     <section class="cta-section reveal">
         <div class="cta-container">
             <span class="tagline">Начать разработку</span>
-            <h2 class="cta-title">Нужна уникальная разработка?</h2>
-            <button onclick="openOrderModal()" class="btn-main" style="padding: 22px 60px;">Запустить протокол</button>
+            <h2 class="cta-title">Нужна разработка под вашу задачу?</h2>
+            <div class="contact-grid">
+            
+            <a href="https://t.me/p11lab" target="_blank" rel="noopener" class="contact-btn-card">Написать в Telegram ↗</a>
+            
+            
+            
+            <a href="https://vk.com/p11lab" target="_blank" rel="noopener" class="contact-btn-card">ВКонтакте ↗</a>
+            
+            
+        </div>
         </div>
     </section>
 
@@ -373,7 +389,7 @@
     </footer>
 </div>
 
-<!-- ORDER MODAL -->
+
 <div id="orderModal" class="modal-overlay">
     <div class="modal-content">
         <button onclick="closeOrderModal()" class="modal-close-btn">[ ЗАКРЫТЬ ]</button>
@@ -384,26 +400,14 @@
         </div>
 
         <div class="contact-grid">
-            <!-- Telegram -->
-            <a href="https://t.me/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">✈</div>
-                <div class="contact-name">Telegram</div>
-            </a>
-            <!-- WhatsApp -->
-            <a href="https://wa.me/79991234567" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">💬</div>
-                <div class="contact-name">WhatsApp</div>
-            </a>
-            <!-- VK -->
-            <a href="https://vk.com/p11lab" target="_blank" class="contact-btn-card">
-                <div class="contact-icon">👥</div>
-                <div class="contact-name">ВКонтакте</div>
-            </a>
-            <!-- Email -->
-            <a href="mailto:info@p11.bureau" class="contact-btn-card">
-                <div class="contact-icon">✉</div>
-                <div class="contact-name">Email</div>
-            </a>
+            
+            <a href="https://t.me/p11lab" target="_blank" rel="noopener" class="contact-btn-card">Написать в Telegram ↗</a>
+            
+            
+            
+            <a href="https://vk.com/p11lab" target="_blank" rel="noopener" class="contact-btn-card">ВКонтакте ↗</a>
+            
+            
         </div>
         
         <div style="margin-top: 30px; font-family: var(--font-tech); font-size: 10px; color: #888; text-transform: uppercase; text-align: center; line-height: 1.4;">
@@ -449,3 +453,5 @@
 </script>
 </body>
 </html>
+
+

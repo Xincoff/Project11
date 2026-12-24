@@ -1,0 +1,15 @@
+.group-title{font:800 clamp(24px,3vw,42px)/1.12 var(--font-main);letter-spacing:-.035em;margin:0 0 32px;text-wrap:balance}
+.showcase-grid+.group-title{margin-top:clamp(54px,7vw,100px)}
+body .contact-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+body :is(.btn-main,.btn-luxury,.btn-showcase,.btn-secondary,.contact-btn-card,.btn-gold){
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;flex-direction:row;
+ font:600 14px/20px Inter,Arial,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;
+ border-radius:999px;border:1px solid #8b2635;padding:15px 23px;background:#8b2635;color:white;
+ max-width:100%;transition:background .2s,color .2s,border-color .2s
+}
+body :is(.btn-secondary,.contact-btn-card+.contact-btn-card){color:#1c1b1a;background:transparent;border-color:#dedbd2}
+body :is(.btn-header,.mobile-buy-btn,.back-btn,.terminal-open-btn,.local-save-btn,.rescan,.open-btn){border-radius:999px}
+body :is(.btn-header.primary,.mobile-buy-btn){background:#8b2635;color:white;border-color:#8b2635}
+body :is(.btn-main,.btn-luxury,.btn-showcase,.btn-secondary,.contact-btn-card,.btn-header,.mobile-buy-btn,.btn-gold):hover{background:#1c1b1a;color:white;border-color:#1c1b1a}
+body .contact-btn-card{width:auto;white-space:nowrap}
+@media(max-width:500px){body .contact-btn-card{width:100%}body .btn-header{padding-inline:10px}.group-title{margin-bottom:24px}}

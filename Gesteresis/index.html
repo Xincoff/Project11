@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesteresis — виброакустическая диагностика станков ЧПУ | P—11</title><meta name="description" content="Контроль состояния станков по вибрации и звуку. Панель мониторинга, расчёт стоимости простоев и условия пилотного проекта.">
+    
+    <link rel="icon" type="image/jpeg" href="../logo.jpg">
+    
+    
+    
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        :root {
+            --bg: #FAF9F5; /* Мягкий успокаивающий алебастровый фон */
+            --fg: #1C1B1A; /* Мягкий черный/антрацит */
+            --accent: #8B2635; /* Приглушенный терракотово-гранатовый */
+            --accent-light: #F4EBE8;
+            --line: #E3DFD5; /* Деликатные разделители */
+            --card-bg: #FFFFFF;
+            --font-main: 'Inter', sans-serif;
+            --font-classic: 'Cormorant Garamond', serif;
+            --font-tech: 'JetBrains Mono', monospace;
+            --radius-main: 16px; /* Однородный мягкий радиус для медиа */
+        }
+
+        body { 
+            background: var(--bg); 
+            color: var(--fg); 
+            font-family: var(--font-main); 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased; 
+            line-height: 1.6;
+            width: 100%;
+        }
+        
+        #cursor { 
+            width: 8px; height: 8px; background: var(--accent); 
+            position: fixed; pointer-events: none; z-index: 10000; 
+            transition: transform 0.15s ease-out;
+            border-radius: 50%; display: none; 
+        }
+        @media (min-width: 1025px) { 
+            body { cursor: none; }
+            #cursor { display: block; } 
+            a, button, select, input, .contact-btn-card { cursor: none; }
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* HEADER */
+        header { 
+            padding: 20px 40px; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: rgba(250, 249, 245, 0.85); 
+            backdrop-filter: blur(12px); 
+            border-bottom: 1px solid var(--line);
+        }
+        .logo-group { display: flex; align-items: center; gap: 10px; }
+        .logo-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+        .logo-type { font-weight: 900; font-size: 22px; letter-spacing: -1px; text-transform: lowercase; }
+
+        nav { display: flex; gap: 30px; }
+        nav a { 
+            font-size: 13px; text-decoration: none; color: var(--fg); 
+            font-weight: 500; transition: color 0.3s; 
+        }
+        nav a:hover { color: var(--accent); }
+
+        .header-actions { display: flex; gap: 15px; align-items: center; }
+        .btn-header { 
+            font-family: var(--font-tech); font-size: 11px; color: var(--fg); text-decoration: none; font-weight: 600; 
+            letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--fg); 
+            padding: 10px 20px; transition: all 0.3s; 
+        }
+        .btn-header.primary { border-color: var(--accent); color: var(--accent); }
+        .btn-header:hover { background: var(--fg); color: #fff; border-color: var(--fg); }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            header { padding: 15px 20px; }
+            .logo-type { font-size: 18px; }
+            .btn-header { padding: 8px 12px; font-size: 10px; }
+        }
+
+        /* HERO SECTION */
+        .p-hero { 
+            margin-top: 100px;
+            display: grid; 
+            grid-template-columns: 1.1fr 0.9fr; 
+            min-height: 75vh;
+            border-bottom: 2px solid var(--fg);
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            align-items: center;
+            padding: 40px;
+            gap: 60px;
+        }
+
+        .hero-text { display: flex; flex-direction: column; justify-content: center; }
+        .p-label { font-family: var(--font-tech); font-size: 11px; color: var(--accent); font-weight: 800; letter-spacing: 5px; margin-bottom: 20px; display: block; }
+        .p-title { font-size: clamp(38px, 6vw, 110px); font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase; line-height: 0.95; margin-bottom: 25px; }
+        .p-sub { font-family: var(--font-classic); font-size: clamp(20px, 3.5vw, 32px); font-style: italic; color: #4A4947; margin-bottom: 40px; line-height: 1.25; }
+
+        .hero-visual { 
+            background: #EAE5DB; 
+            position: relative; 
+            width: 100%; 
+            aspect-ratio: 4/3; 
+            border-radius: var(--radius-main); 
+            overflow: hidden; 
+            box-shadow: 0 20px 45px rgba(0,0,0,0.06);
+        }
+        .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--radius-main); }
+
+        @media (max-width: 1024px) {
+            .p-hero { grid-template-columns: 1fr; margin-top: 80px; padding: 40px 20px; gap: 40px; text-align: center; }
+            .hero-visual { max-width: 500px; margin: 0 auto; }
+        }
+
+        /* SPECS */
+        .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); background: var(--card-bg); }
+        .spec-item { padding: 35px 40px; border-right: 1px solid var(--line); }
+        .spec-item:last-child { border-right: none; }
+        .spec-label { font-family: var(--font-tech); font-size: 9px; color: #999; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: block; }
+        .spec-value { font-size: 14px; font-weight: 800; text-transform: uppercase; color: #000; }
+
+        @media (max-width: 1024px) {
+            .specs-grid { grid-template-columns: 1fr 1fr; }
+            .spec-item { padding: 25px 20px; border-bottom: 1px solid var(--line); }
+            .spec-item:nth-child(2n) { border-right: none; }
+            .spec-item:nth-last-child(-n+2) { border-bottom: none; }
+        }
+
+        /* DETAILED CONTENT SECTIONS */
+        .content-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); min-height: 70vh; align-items: center; max-width: 1400px; margin: 0 auto; gap: 60px; padding: 60px 40px; }
+        .text-block { display: flex; flex-direction: column; justify-content: center; }
+        
+        .visual-block { 
+            background: #F0EDE6; 
+            overflow: hidden; 
+            position: relative; 
+            border-radius: var(--radius-main); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            width: 100%;
+            aspect-ratio: 16/10;
+        }
+        .visual-block img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-main); }
+
+        .section-h { font-family: var(--font-classic); font-size: clamp(28px, 4vw, 44px); font-style: italic; margin-bottom: 30px; line-height: 1.25; }
+        .section-p { font-size: 16px; color: #555451; line-height: 1.6; margin-bottom: 20px; }
+        .section-p b { color: #000; }
+
+        @media (max-width: 1024px) {
+            .content-row { grid-template-columns: 1fr; gap: 30px; padding: 40px 20px; }
+            .content-row.reverse { direction: rtl; }
+            .content-row.reverse .text-block { direction: ltr; }
+            .visual-block { aspect-ratio: 4/3; }
+        }
+
+        /* ANATOMY / EXPLODED VIEW LIST */
+        .anatomy-list { margin-top: 30px; border-top: 1px solid var(--line); }
+        .anatomy-item { padding: 15px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--font-tech); font-size: 11px; text-transform: uppercase; }
+        .anatomy-item span { color: var(--accent); font-weight: 800; }
+
+        /* SCIENTIFIC PUBLICATIONS SECTION */
+        .publications-section { padding: 80px 40px; background: var(--card-bg); border-bottom: 1px solid var(--line); }
+        .publications-container { max-width: 1100px; margin: 0 auto; }
+        .pub-list { margin-top: 40px; display: flex; flex-direction: column; gap: 25px; }
+        .pub-item { 
+            padding: 30px; 
+            border: 1px solid var(--line); 
+            border-radius: var(--radius-main); 
+            background: var(--bg);
+            transition: border-color 0.3s;
+        }
+        .pub-item:hover { border-color: var(--accent); }
+        .pub-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: var(--fg); line-height: 1.4; }
+        .pub-authors { font-family: var(--font-tech); font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+        .pub-meta { font-size: 13px; color: #6E6D6A; }
+
+        @media (max-width: 768px) {
+            .publications-section { padding: 60px 20px; }
+            .pub-item { padding: 20px; }
+        }
+
+        /* CTA SECTION */
+        .cta-section { padding: 100px 40px; text-align: center; border-bottom: 1px solid var(--line); background: var(--bg); }
+        .cta-container { max-width: 700px; margin: 0 auto; }
+        .btn-luxury { 
+            padding: 22px 60px; background: var(--fg); color: #fff;
+            text-transform: uppercase; font-family: var(--font-tech); font-size: 12px;
+            letter-spacing: 3px; text-decoration: none; transition: 0.4s; display: inline-block;
+            border-radius: 4px; font-weight: 600; border: 1px solid var(--fg);
+        }
+        .btn-luxury:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+        /* FOOTER */
+        footer { padding: 80px 40px; background: #111; color: #888; border-top: 1px solid #222; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .footer-logo { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -2px; }
+        .footer-links { display: flex; gap: 30px; }
+        .footer-links a { color: #888; text-decoration: none; font-size: 13px; transition: color 0.3s; }
+        .footer-links a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            footer { padding: 60px 20px; }
+            .footer-container { flex-direction: column; gap: 30px; text-align: center; }
+            .footer-links { gap: 20px; }
+        }
+
+        /* MODAL FOR SOCIAL CONTACT OPTIONS */
+        .modal-overlay { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(28,27,26,0.6); z-index: 2000; align-items: center; 
+            justify-content: center; backdrop-filter: blur(8px); 
+        }
+        .modal-content { 
+            background: #fff; border-radius: var(--radius-main); padding: 40px 30px; max-width: 500px; 
+            width: 90%; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.15); 
+            max-height: 90vh; overflow-y: auto;
+        }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+        .contact-btn-card {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 25px 20px; border: 1px solid var(--line); background: var(--card-bg);
+            border-radius: 8px; text-decoration: none; color: var(--fg); transition: all 0.3s ease; text-align: center;
+        }
+        .contact-btn-card:hover { border-color: var(--accent); background: var(--accent-light); transform: translateY(-2px); }
+        .contact-icon { font-size: 24px; margin-bottom: 10px; color: var(--accent); }
+        .contact-name { font-family: var(--font-tech); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+        .modal-close-btn { 
+            position: absolute; top: 25px; right: 30px; background: transparent !important; 
+            border: none !important; box-shadow: none !important; outline: none !important;
+            padding: 0 !important; margin: 0 !important; font-family: var(--font-tech); 
+            font-size: 11px; color: #9E9D9A; cursor: pointer; letter-spacing: 1px;
+            text-transform: uppercase; transition: color 0.3s ease;
+            -webkit-appearance: none; -moz-appearance: none; appearance: none;
+        }
+        .modal-close-btn:hover { color: var(--accent); }
+
+        @media (max-width: 480px) {
+            .modal-content { padding: 35px 20px 25px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 10px; }
+            .contact-btn-card { padding: 18px 15px; }
+            .modal-close-btn { top: 20px; right: 20px; }
+        }
+    html{scroll-padding-top:100px}
+body,body input{cursor:auto}body a,body button,summary{cursor:pointer}#cursor{display:none}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.gs{max-width:1400px;margin:auto;padding:0 40px}
+.gs section{padding:clamp(50px,6vw,90px) 0;border-bottom:1px solid var(--line)}
+.band,.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;align-items:center}
+.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.gs p{line-height:1.65;color:#504e49;margin:15px 0 22px;max-width:70ch}
+.gs h3,.gs h4,.gs strong{letter-spacing:-.03em}.gs h3{font-size:21px}
+.gs h4{margin-top:24px;color:var(--accent)}
+.gs .section-h{max-width:820px}
+.sheet,.plans article{border:1px solid var(--line);border-radius:16px;background:white;padding:clamp(22px,3vw,44px)}
+.gs article p:last-child,.sheet p:last-child{margin-bottom:0}
+.gs strong{font-size:clamp(24px,2.4vw,36px);display:block;overflow-wrap:anywhere}
+.gs .fine{font-size:14px;color:#625c56}
+.result{background:#f4ebe8}.result strong{color:var(--accent)}
+.gs label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;margin-top:12px}
+.gs input{min-width:0;width:32%;border-radius:10px;border:1px solid #bcb7b0;padding:12px;font:inherit}
+.gs input:invalid{outline:2px solid #8b2635}
+.gs details{border-top:1px solid var(--line);padding:22px 0}
+.gs summary{font-weight:600;font-size:18px}
+.gs hr{border:0;border-top:1px solid #d6c6bf}
+@media(max-width:1024px){.links{justify-content:center}.gs{padding:0 20px}.band,.plans{grid-template-columns:100%;gap:20px}.p-hero{min-height:0}.hero-visual{max-width:540px}}
+@media(max-width:580px){.links a{width:100%}.p-title{font-size:10vw}.p-label{letter-spacing:2px}.gs label{font-size:14px}.gs input{width:37%}.spec-item{padding:18px 10px}.spec-value{font-size:12px}.spec-label{letter-spacing:1px}.specs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-section{padding-inline:18px}.cta-section .section-h{font-size:25px}header .logo-type{font-size:18px}header .header-actions{gap:5px}header .btn-header{padding:9px 7px;font-size:10px}}
+@media(max-width:365px){header .logo-type{font-size:15px}header{padding-inline:10px}}
+</style>
+<link rel="stylesheet" href="../buttons.css">
+<script>function restoreRoute(){if(location.hash.startsWith("#/")&&location.hash!=="#/")location.replace("cabinet.html"+location.hash)}restoreRoute();addEventListener("hashchange",restoreRoute)</script><link rel="stylesheet" href="fonts/type.css"><link rel="stylesheet" href="assets/hero.css"><script defer src="assets/hero.js"></script></head>
+<body>
+
+<div id="cursor"></div>
+
+<header>
+    <div class="logo-group" style="position:relative"><a href="../index.html" aria-label="Бюро P—11" style="position:absolute;inset:0"></a>
+        <div class="logo-dot"></div>
+        <div class="logo-type">p—11 bureau</div>
+    </div>
+    <nav><a href="#system">Система</a><a href="#estimate">Расчёт</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></nav>
+    <div class="header-actions">
+        <a href="../projects.html" class="btn-header">Продукты</a>
+        <a href="#pilot" class="btn-header primary">Связаться</a>
+    </div>
+</header>
+
+<main>
+    
+    <section class="p-hero">
+        <div class="hero-text">
+            <span class="p-label">ПРОМЫШЛЕННЫЙ МОНИТОРИНГ  /  011</span>
+            <h1 class="p-title">Gesteresis</h1>
+            <p class="p-sub">Виброакустическая диагностика станков с ЧПУ. Сравнивайте звук и вибрацию с обычным режимом работы, чтобы вовремя назначить осмотр узла.</p><div class="links"><a href="#pilot" class="btn-main">Обсудить пилот ↘</a><a href="cabinet.html#/dashboard" class="btn-secondary">Кабинет ↗</a></div>
+        </div>
+        <div class="still" aria-hidden="true"><img src="assets/gesteresis.jpg" alt=""></div><button hidden class="film-toggle" type="button">Пауза</button>
+    </section>
+
+    
+    <section class="specs-grid" aria-label="Параметры системы">
+<div class="spec-item"><span class="spec-label">Датчики</span><div class="spec-value">Вибрация и звук</div></div>
+<div class="spec-item"><span class="spec-label">Крепление</span><div class="spec-value">Магнитное</div></div>
+<div class="spec-item"><span class="spec-label">Контроллер</span><div class="spec-value">ESP32-S3</div></div>
+<div class="spec-item"><span class="spec-label">Телеметрия</span><div class="spec-value">Wi-Fi / MQTT</div></div></section>
+<div class="gs">
+<section class="band" id="system"><div><span class="p-label">01 / ПРИНЦИП РАБОТЫ</span><h2 class="section-h">Как заметить отклонение в работе станка</h2><p>Например, при обработке одной и той же детали на тех же оборотах меняется характер вибрации шпинделя. Gesteresis помогает увидеть, когда началось изменение и повторяется ли оно от смены к смене.</p><p>В личном кабинете можно изучить графики, открыть карточку узла и перейти к настройкам калибровки.</p><a class="btn-main" href="cabinet.html#/dashboard">Открыть панель ↗</a></div>
+<div class="sheet"><h3>От датчика до решения</h3>
+<h4>Сбор сигнала</h4><p>Акселерометр и микрофон регистрируют вибрацию и звук в точке установки. Для контроля выбирают шпиндельный узел, заднюю бабку или револьверную головку.</p>
+<h4>Сравнение с эталоном</h4><p>При калибровке контроллер формирует профиль штатной работы. Индекс Dₘ показывает, насколько текущие измерения отличаются от него.</p>
+<h4>Проверка инженером</h4><p>Если индекс превышает порог, инженер сверяет график с режимом резания, сменой инструмента и записями службы ремонта.</p></div></section>
+<section id="plans"><span class="p-label">02 / ПОДПИСКА</span><h2 class="section-h">Варианты для вашего участка</h2>
+<div class="plans"><article><h3>Базовый цех</h3><p>До 5 узлов</p><strong>4 900 ₽</strong> за месяц<p>Телеметрия и журнал событий для пилотного участка.</p></article>
+<article><h3>Промышленный</h3><p>До 25 узлов</p><strong>24 900 ₽</strong> за 6 месяцев<p>Анализ истории смен и уточнение моделей на сервере.</p></article>
+<article><h3>Корпоративный</h3><p>Без ограничения узлов</p><strong>44 900 ₽</strong> за год<p>Несколько участков, централизованное обновление и поддержка.</p></article></div>
+<p class="fine">Предварительные тарифы платформы. Состав поставки, стоимость приборов и условия внедрения согласуем при подготовке пилота.</p></section>
+<section id="estimate" class="band"><div><span class="p-label">03 / КАЛЬКУЛЯТОР</span><h2 class="section-h">Какой простой нужно предотвратить, чтобы покрыть подписку?</h2>
+<p>Введите данные своего участка. Для расчёта принимаем один узел на станок. Долю простоев, которую удастся предотвратить, задаёте вы.</p>
+<div id="inputs"><label>Станков <input type="number" min="1" max="10000" value="10" required></label>
+<label>Часов простоя на станок в год <input type="number" min="0" max="8760" step="any" value="12" required></label>
+<label>Потери за час, ₽ <input type="number" min="1" max="1000000000" step="any" value="3500" required></label>
+<label>Предотвратимая доля, % <input type="number" min="0" max="100" step="any" value="20" required></label></div></div>
+<div class="sheet result" aria-live="polite"><span class="p-label">СЦЕНАРИЙ НА ГОД</span><div id="output"></div><p class="fine">Из стоимости предотвращённых простоев вычитаем годовую подписку. Оборудование, монтаж и обслуживание в расчёт не входят. Это сценарная оценка.</p></div></section>
+<section><span class="p-label">04 / ВНЕДРЕНИЕ</span><h2 class="section-h">Что проверим на пилоте</h2><div class="plans">
+<article><h3>01. Подготовка</h3><p>Выберем станки с повторяемыми операциями. Согласуем места установки датчиков, доступ к сети и критерии оценки.</p></article>
+<article><h3>02. Калибровка</h3><p>Запишем штатные циклы для выбранных режимов обработки. Сравним сигнал до и после плановой смены инструмента.</p></article>
+<article><h3>03. Оценка</h3><p>Сопоставим предупреждения с журналом ремонтов. Разберём ложные срабатывания и уточним расчёт для всего парка.</p></article></div></section>
+<section id="faq"><span class="p-label">05 / ВОПРОСЫ</span><h2 class="section-h">До подключения приборов</h2>
+<details><summary>Нужно ли менять конструкцию станка?</summary><p>Для установки датчика предусмотрено магнитное крепление. При подготовке участка проверим материал поверхности, доступ к узлу и требования предприятия к монтажу.</p></details>
+<details><summary>Что произойдёт при потере связи?</summary><p>Расчёт индекса предусмотрен на самом контроллере. Для передачи показаний в кабинет потребуется сеть. Поведение при обрыве связи и восстановление истории нужно проверить на пилоте.</p></details>
+<details><summary>Как учитывать разные детали и обороты?</summary><p>Сравниваем сопоставимые операции. При изменении инструмента, заготовки или оборотов проверяем, подходит ли текущий профиль и нужна ли повторная калибровка.</p></details>
+<details><summary>Что означает тревога на графике?</summary><p>Индекс вышел за установленный порог. По одному сигналу нельзя определить конкретную поломку. Причину устанавливает специалист по обслуживанию.</p></details></section></div>
+<section id="pilot" class="cta-section">
+        <div class="cta-container">
+            <span class="p-label">P—11  /  ВНЕДРЕНИЕ</span>
+            <h2 class="section-h" style="font-style: normal; text-transform: uppercase; letter-spacing: -1px;">Запуск пилотного проекта</h2>
+            <p class="section-p" style="margin-bottom: 40px;">Готовим пилот для участков с ЧПУ. Укажите модели и количество станков, типовые операции и признаки неисправностей, которые важно заметить. Если есть журнал простоев, опишите, какие данные в нём доступны.</p>
+            <div class="contact-grid">
+            
+            <a href="https://t.me/p11lab?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B8%D0%BB%D0%BE%D1%82%20Gesteresis." target="_blank" rel="noopener" class="contact-btn-card">Написать в Telegram ↗</a>
+            
+            
+            
+            <a href="https://vk.com/p11lab" target="_blank" rel="noopener" class="contact-btn-card">ВКонтакте ↗</a>
+            
+            
+        </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div>
+            <div class="footer-logo">p—11</div>
+            <p style="font-size: 11px; margin-top: 10px; font-family: var(--font-tech);">ИНЖЕНЕРНОЕ БЮРО P—11</p>
+        </div>
+        <div class="footer-links">
+            <a href="../index.html#services">Направления</a>
+            <a href="../projects.html">Продукты</a>
+            <a href="#pilot">Контакты</a>
+        </div>
+    </div>
+</footer>
+
+
+<script>const inputs=[...document.querySelectorAll('#inputs input')]
+function calculate(){
+const out=document.getElementById('output')
+if(inputs.some(i=>!i.validity.valid)){out.textContent='Проверьте выделенные значения. Доля должна быть от 0 до 100 %.';return}
+const [n,h,r,p]=inputs.map(i=>i.valueAsNumber)
+const [name,cost]=n<=5?['Базовый цех',4900*12]:n<=25?['Промышленный',24900*2]:['Корпоративный',44900]
+const rub=x=>Math.round(x).toLocaleString('ru-RU')+' ₽'
+const saved=n*h*r*p/100
+out.innerHTML='<h3>'+name+'</h3><p>Потери за год · '+rub(n*h*r)+'</p><p>Можно предотвратить · '+rub(saved)+'</p><p>Подписка · '+rub(cost)+'</p><hr><p>Баланс после подписки</p><strong>'+rub(saved-cost)+'</strong><p>Чтобы покрыть подписку, нужно сократить простой всего участка на '+(Math.ceil(cost/r*100)/100).toLocaleString('ru-RU')+' ч в год.</p>'
+}
+inputs.forEach(i=>i.addEventListener('input',calculate))
+calculate()
+</script>
+</body>
+</html>
+
